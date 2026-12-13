@@ -75,9 +75,9 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
       }),
     });
     let res = await send();
-    if (res.status === 429) {
-      // Resend's own rate limit: wait what it asks (at most 3 s) and try once more.
-      await sleep(Math.min(Number(res.headers.get("retry-after") ?? 1) * 1000, 3000));
+    for (let tries = 0; res.status === 429 && tries < 3; tries++) {
+      // Resend's own rate limit: wait what it asks (1–3 s) and try again.
+      await sleep(Math.min(Math.max(Number(res.headers.get("retry-after")) || 1, 1), 3) * 1000 + tries * 500);
       res = await send();
     }
     if (!res.ok) {

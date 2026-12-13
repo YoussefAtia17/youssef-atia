@@ -29,7 +29,8 @@ export function ContactForm({ t }: { t: Labels }) {
   useEffect(() => {
     if (state.status !== "busy" || !lastSent.current) return;
     const again = lastSent.current;
-    const timer = setTimeout(() => startTransition(() => action(again)), state.retryInMs);
+    // A little random extra wait so many busy senders don't all come back at the same moment.
+    const timer = setTimeout(() => startTransition(() => action(again)), state.retryInMs + Math.random() * 2000);
     return () => clearTimeout(timer);
   }, [state, action]);
 

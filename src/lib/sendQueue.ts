@@ -1,7 +1,8 @@
 /**
  * Keeps the contact form from flooding the email service when many people send at once.
  *
- * - Global pace: at most PACE_LIMIT emails per PACE_WINDOW_MS. Extra senders wait their turn
+ * - Global pace: at most PACE_LIMIT emails per PACE_WINDOW_MS (Resend's API allows about 2 a second;
+ *   the 14 Dec load test got errors at 10 at once). Extra senders wait their turn
  *   (their button keeps saying "Sending…") instead of getting an error.
  * - If the wait would be longer than MAX_WAIT_MS, the sender is told the form is busy and the
  *   form re-sends by itself after a few seconds.
@@ -10,8 +11,8 @@
  *
  * State lives in memory: one server process, reset on restart. Good enough for one small site.
  */
-const PACE_LIMIT = 10;
-const PACE_WINDOW_MS = 2_000;
+const PACE_LIMIT = 2;
+const PACE_WINDOW_MS = 1_100;
 const MAX_WAIT_MS = 6_000;
 const IP_LIMIT = 5;
 const IP_WINDOW_MS = 10 * 60_000;

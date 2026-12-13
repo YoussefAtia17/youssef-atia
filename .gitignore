@@ -43,3 +43,7 @@ next-env.d.ts
 
 # local planning notes
 content-draft.md
+
+# prebuilt images (scripts/build-images.mjs)
+/public/_img/
+/src/lib/img-manifest.json
