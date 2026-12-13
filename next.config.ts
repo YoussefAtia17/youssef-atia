@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   /* config options here */
   cacheComponents: true,
   // Hide the Next.js "N" badge in local dev (it never shows on the live site).
