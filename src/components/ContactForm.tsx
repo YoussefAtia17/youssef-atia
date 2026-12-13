@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { sendContactMessage, type ContactField, type ContactState } from "@/app/actions/contact";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -13,6 +13,7 @@ export function ContactForm({ t }: { t: Labels }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContactMessage, { status: "idle" });
   const [dismissed, setDismissed] = useState<ContactState | null>(null);
   const mountedAt = useRef(0);
+  const lastSent = useRef<FormData | null>(null);
 
   useEffect(() => {
     mountedAt.current = Date.now();
@@ -20,8 +21,17 @@ export function ContactForm({ t }: { t: Labels }) {
 
   const submit = (formData: FormData) => {
     formData.set("elapsed", String(Date.now() - mountedAt.current));
+    lastSent.current = formData;
     action(formData);
   };
+
+  // Busy server: wait a few seconds, then send the same message again by itself.
+  useEffect(() => {
+    if (state.status !== "busy" || !lastSent.current) return;
+    const again = lastSent.current;
+    const timer = setTimeout(() => startTransition(() => action(again)), state.retryInMs);
+    return () => clearTimeout(timer);
+  }, [state, action]);
 
   if (state.status === "success" && dismissed !== state) {
     return (
@@ -70,13 +80,14 @@ export function ContactForm({ t }: { t: Labels }) {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || state.status === "busy"}
           className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-medium text-black transition hover:brightness-110 disabled:opacity-60"
         >
-          <span className="font-mono" dir="ltr">$</span> {pending ? t.sending : t.send}
+          <span className="font-mono" dir="ltr">$</span> {pending || state.status === "busy" ? t.sending : t.send}
         </button>
-        <p aria-live="polite" className="text-sm text-red-500">
+        <p aria-live="polite" className={`text-sm ${state.status === "busy" ? "text-muted" : "text-red-500"}`}>
           {state.status === "error" && t.errors.send}
+          {state.status === "busy" && t.busy}
         </p>
       </div>
     </form>

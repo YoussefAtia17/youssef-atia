@@ -118,6 +118,7 @@
       "placeholder": "Tell me about your project or idea…",
       "send": "Send message",
       "sending": "Sending…",
+      "busy": "Lots of messages right now. Sending yours again in a few seconds…",
       "successTitle": "Message sent!",
       "successText": "Thanks for reaching out. I'll get back to you by email soon.",
       "again": "Send another message",
