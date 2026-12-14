@@ -1,61 +1,11 @@
-import {
-  siArduino,
-  siCplusplus,
-  siDart,
-  siDocker,
-  siFastapi,
-  siFirebase,
-  siFlask,
-  siFlutter,
-  siGit,
-  siGithub,
-  siGooglegemini,
-  siJavascript,
-  siMysql,
-  siN8n,
-  siNextdotjs,
-  siPostgresql,
-  siPython,
-  siRaspberrypi,
-  siSupabase,
-  siSwift,
-  siTailwindcss,
-  siTypescript,
-  siVercel,
-  type SimpleIcon,
-} from "simple-icons";
+import sprite from "@/lib/tech-sprite.json";
 
-const tech: [SimpleIcon, string?][] = [
-  [siSwift, "Swift / SwiftUI"],
-  [siSupabase],
-  [siPostgresql],
-  [siFlutter],
-  [siDart],
-  [siPython],
-  [siFlask],
-  [siFastapi],
-  [siTypescript],
-  [siJavascript],
-  [siTailwindcss],
-  [siNextdotjs],
-  [siFirebase],
-  [siMysql],
-  [siGooglegemini, "Gemini API"],
-  [siN8n],
-  [siDocker],
-  [siGit],
-  [siGithub],
-  [siVercel],
-  [siRaspberrypi],
-  [siArduino],
-  [siCplusplus],
-];
-
-/** Endless strip of the tools I ship with. Logos stay quiet and take their brand color on hover. */
+/** Endless strip of the tools I ship with. Logos stay quiet and take their brand color on hover.
+ *  The logos live in one sprite file (scripts/build-icons.mjs), so the page only carries short <use> links. */
 export function TechMarquee({ label }: { label: string }) {
   const row = (hidden: boolean) => (
     <ul className="marquee-track flex shrink-0 items-center gap-3 pe-3" aria-hidden={hidden || undefined}>
-      {tech.map(([icon, name]) => {
+      {sprite.icons.map((icon) => {
         // Black logos would vanish on the dark theme, so those keep the text color.
         const dark = parseInt(icon.hex, 16) < 0x333333;
         return (
@@ -65,9 +15,9 @@ export function TechMarquee({ label }: { label: string }) {
             style={{ "--brand": dark ? "var(--foreground)" : `#${icon.hex}` } as React.CSSProperties}
           >
             <svg viewBox="0 0 24 24" className="size-4 fill-current transition group-hover/t:fill-[var(--brand)]" aria-hidden>
-              <path d={icon.path} />
+              <use href={`${sprite.url}#${icon.slug}`} />
             </svg>
-            {name ?? icon.title}
+            {icon.name}
           </li>
         );
       })}

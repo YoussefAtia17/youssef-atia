@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/build-images.mjs . --qualities 75,90",
+    "predev": "node scripts/build-icons.mjs && node scripts/build-images.mjs . --qualities 75,90",
     "dev": "next dev",
-    "prebuild": "node scripts/build-images.mjs . --qualities 75,90",
+    "prebuild": "node scripts/build-icons.mjs && node scripts/build-images.mjs . --qualities 75,90",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

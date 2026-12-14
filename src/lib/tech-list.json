@@ -1,0 +1,6 @@
+[
+  ["swift", "Swift / SwiftUI"], ["supabase"], ["postgresql"], ["flutter"], ["dart"], ["python"], ["flask"],
+  ["fastapi"], ["typescript"], ["javascript"], ["tailwindcss"], ["nextdotjs"], ["firebase"], ["mysql"],
+  ["googlegemini", "Gemini API"], ["n8n"], ["docker"], ["git"], ["github"], ["vercel"], ["raspberrypi"],
+  ["arduino"], ["cplusplus"]
+]

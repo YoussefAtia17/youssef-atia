@@ -46,4 +46,6 @@ content-draft.md
 
 # prebuilt images (scripts/build-images.mjs)
 /public/_img/
+/public/_icons/
 /src/lib/img-manifest.json
+/src/lib/tech-sprite.json

@@ -12,7 +12,11 @@ const nextConfig: NextConfig = {
   images: { qualities: [75, 90], loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
   // Prebuilt images have a content hash in their path, so browsers and Cloudflare may keep them a year.
   async headers() {
-    return [{ source: "/_img/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+    const year = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+    return [
+      { source: "/_img/:path*", headers: year },
+      { source: "/_icons/:path*", headers: year }, // tech logo sprite (scripts/build-icons.mjs), hashed name
+    ];
   },
   partialPrefetching: true,
   turbopack: {
