@@ -1,0 +1,27 @@
+# Outside load test through Cloudflare (Unosyn, Youssef). Runs only on pushes to the "loadtest" branch.
+# 4 jobs in parallel = 4 different visitor IPs, like real visitors (the server limits each IP to 30 requests a second).
+name: cf-loadtest
+on:
+  push:
+    branches: [loadtest]
+permissions:
+  contents: read
+jobs:
+  readers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Readers through Cloudflare
+        run: python3 loadtest/cf_readers.py "${STAGES}" "${SECS}" | tee result-${{ matrix.part }}.jsonl
+        env:
+          STAGES: "25,50,100,200"
+          SECS: "120"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.part }}
+          path: result-${{ matrix.part }}.jsonl
