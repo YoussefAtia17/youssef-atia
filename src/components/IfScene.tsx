@@ -157,7 +157,7 @@ export function IfScene({ dict, rtl }: { dict: Dict; rtl: boolean }) {
           <div className="if-cta mt-10 flex flex-wrap gap-3">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-medium text-black shadow-[0_0_40px_-8px_var(--accent)] transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-medium text-background shadow-[0_0_40px_-8px_var(--accent)] transition hover:brightness-110"
             >
               {dict.button} <span className="inline-block rtl:rotate-180">→</span>
             </a>

@@ -481,7 +481,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
                   <div className="mt-8 flex flex-wrap gap-2 font-mono text-xs">
                     <Link
                       href={shown.href}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-medium text-black transition hover:brightness-110"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-medium text-background transition hover:brightness-110"
                     >
                       {t.caseStudy} <span className="inline-block rtl:rotate-180">→</span>
                     </Link>

@@ -5,28 +5,28 @@
 
 :root,
 [data-theme="light"] {
-  --background: #f6f7f9;
-  --foreground: #0b1220;
-  --muted: #5a6475;
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --muted: #5f5f66;
   --surface: #ffffff;
-  --surface-2: #eef1f4;
-  --border: #dde2e8;
-  --accent: #059669;
-  --accent-2: #0891b2;
-  --grid: rgb(11 18 32 / 0.05);
+  --surface-2: #f1f1f2;
+  --border: #e4e4e7;
+  --accent: #0a0a0a;
+  --accent-2: #6b6b72;
+  --grid: rgb(10 10 10 / 0.05);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --background: #07090c;
-  --foreground: #e6edf3;
-  --muted: #8b949e;
-  --surface: #0d1117;
-  --surface-2: #151b23;
-  --border: #1f2730;
-  --accent: #34d399;
-  --accent-2: #22d3ee;
-  --grid: rgb(230 237 243 / 0.035);
+  --background: #09090a;
+  --foreground: #f4f4f5;
+  --muted: #8f8f95;
+  --surface: #121213;
+  --surface-2: #1a1a1c;
+  --border: #232325;
+  --accent: #ffffff;
+  --accent-2: #a1a1aa;
+  --grid: rgb(244 244 245 / 0.035);
   color-scheme: dark;
 }
 
@@ -65,8 +65,8 @@ body {
 /* Site-wide backdrop (AmbientBackground): a circuit grid with soft corner lighting, painted once,
    plus a few short light pulses that run along the grid lines. Only the pulses move, and only
    with transform/opacity, so it costs nothing while scrolling. */
-:root, [data-theme="light"] { --grid-line: rgb(11 18 32 / 0.055); --glow-a: 11%; --glow-b: 9%; }
-[data-theme="dark"] { --grid-line: rgb(230 237 243 / 0.045); --glow-a: 13%; --glow-b: 10%; }
+:root, [data-theme="light"] { --grid-line: rgb(10 10 10 / 0.05); --glow-a: 5%; --glow-b: 4%; }
+[data-theme="dark"] { --grid-line: rgb(244 244 245 / 0.04); --glow-a: 7%; --glow-b: 5%; }
 .ambient {
   position: fixed;
   inset: 0;
@@ -238,39 +238,57 @@ body {
   .filter-in { animation: none; }
 }
 
-/* ---------- Hanging ID badge ---------- */
-.badge-strap {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, #000), color-mix(in srgb, var(--accent) 85%, #000) 50%, color-mix(in srgb, var(--accent) 55%, #000));
-  border-radius: 0 0 3px 3px;
-  box-shadow: inset 2px 0 0 rgb(255 255 255 / 0.12), inset -2px 0 0 rgb(0 0 0 / 0.25);
+/* ---------- Hero name: giant letters filled with code that drifts upward ----------
+   Each line is clipped text with three layers: a soft light that follows the mouse (--mx/--my),
+   a tile of code that scrolls slowly (--cy), and a faint solid fill so the shape always reads.
+   --p is how far the hero has scrolled away (0 → 1): the two lines slide apart and fade. */
+@property --cy { syntax: "<length>"; inherits: false; initial-value: 0px; }
+:root, [data-theme="light"] { --code-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='480'%3E%3Cg font-family='ui-monospace,Menlo,monospace' font-size='10' fill='%230a0a0a'%3E%3Ctext x='-24' y='9' opacity='0.8'%3Econst total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  export default function Portfolio() { return %26lt;Work/%26gt; }  git commit -m 'ship it' %26amp;%26amp; git push origin main%3C/text%3E%3Ctext x='-30' y='21' opacity='1'%3Egit commit -m 'ship it' %26amp;%26amp; git push origin main  flutter build apk --release %26amp;%26amp; deploy --prod  while (building) skills.push(learn(next()));%3C/text%3E%3Ctext x='-30' y='33' opacity='1'%3Ereceipt.scan().items.split(among: friends)  return ship(screens(api), { clients: 'real' });  const db = await schema(idea, { rls: true });%3C/text%3E%3Ctext x='-30' y='45' opacity='0.6'%3Econst total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  while (building) skills.push(learn(next()));  const youssef = { role: 'engineer', city: 'Cairo' };%3C/text%3E%3Ctext x='-30' y='57' opacity='1'%3Eexport async function build(idea) {  if (weWorkTogether) business.goOnline();  try { sendMessage(); } catch { retry(); }%3C/text%3E%3Ctext x='-24' y='69' opacity='1'%3Eapp.post('/pay', qr.verify, instapay.confirm);  const total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  if (weWorkTogether) business.goOnline();%3C/text%3E%3Ctext x='-12' y='81' opacity='1'%3Eflutter build apk --release %26amp;%26amp; deploy --prod  const youssef = { role: 'engineer', city: 'Cairo' };  const db = await schema(idea, { rls: true });%3C/text%3E%3Ctext x='-18' y='93' opacity='0.8'%3Eawait supabase.from('orders').insert(order);  const db = await schema(idea, { rls: true });  SELECT * FROM deals WHERE status = 'open';%3C/text%3E%3Ctext x='-30' y='105' opacity='0.6'%3Egit commit -m 'ship it' %26amp;%26amp; git push origin main  receipt.scan().items.split(among: friends)  const youssef = { role: 'engineer', city: 'Cairo' };%3C/text%3E%3Ctext x='-12' y='117' opacity='0.6'%3Edef treasury(day): return sum(t.amount for t in day)  const api = routes(db).auth().validate();  receipt.scan().items.split(among: friends)%3C/text%3E%3Ctext x='-24' y='129' opacity='0.6'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  export default function Portfolio() { return %26lt;Work/%26gt; }  if (weWorkTogether) business.goOnline();%3C/text%3E%3Ctext x='-12' y='141' opacity='0.6'%3Eflutter build apk --release %26amp;%26amp; deploy --prod  def treasury(day): return sum(t.amount for t in day)  git commit -m 'ship it' %26amp;%26amp; git push origin main%3C/text%3E%3Ctext x='-30' y='153' opacity='1'%3Eif (weWorkTogether) business.goOnline();  SELECT * FROM deals WHERE status = 'open';  app.post('/pay', qr.verify, instapay.confirm);%3C/text%3E%3Ctext x='-30' y='165' opacity='0.8'%3Eapp.post('/pay', qr.verify, instapay.confirm);  const youssef = { role: 'engineer', city: 'Cairo' };  await supabase.from('orders').insert(order);%3C/text%3E%3Ctext x='-30' y='177' opacity='1'%3Etry { sendMessage(); } catch { retry(); }  const api = routes(db).auth().validate();  const youssef = { role: 'engineer', city: 'Cairo' };%3C/text%3E%3Ctext x='-12' y='189' opacity='0.8'%3Eflutter build apk --release %26amp;%26amp; deploy --prod  while (building) skills.push(learn(next()));  if (weWorkTogether) business.goOnline();%3C/text%3E%3Ctext x='-30' y='201' opacity='1'%3Ereturn ship(screens(api), { clients: 'real' });  await supabase.from('orders').insert(order);  def treasury(day): return sum(t.amount for t in day)%3C/text%3E%3Ctext x='-18' y='213' opacity='1'%3Eawait supabase.from('orders').insert(order);  if (weWorkTogether) business.goOnline();  const youssef = { role: 'engineer', city: 'Cairo' };%3C/text%3E%3Ctext x='-12' y='225' opacity='0.6'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  if (weWorkTogether) business.goOnline();  while (building) skills.push(learn(next()));%3C/text%3E%3Ctext x='-12' y='237' opacity='1'%3Eexport async function build(idea) {  return ship(screens(api), { clients: 'real' });  if (weWorkTogether) business.goOnline();%3C/text%3E%3Ctext x='-12' y='249' opacity='0.6'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  app.post('/pay', qr.verify, instapay.confirm);  receipt.scan().items.split(among: friends)%3C/text%3E%3Ctext x='-24' y='261' opacity='0.6'%3Econst db = await schema(idea, { rls: true });  export default function Portfolio() { return %26lt;Work/%26gt; }  if (weWorkTogether) business.goOnline();%3C/text%3E%3Ctext x='-24' y='273' opacity='1'%3Efor (const shop of shops) dashboard.sync(shop);  export default function Portfolio() { return %26lt;Work/%26gt; }  const total = items.reduce((s, i) =%26gt; s %2B i.price, 0);%3C/text%3E%3Ctext x='-24' y='285' opacity='1'%3Ereturn ship(screens(api), { clients: 'real' });  def treasury(day): return sum(t.amount for t in day)  while (building) skills.push(learn(next()));%3C/text%3E%3Ctext x='-24' y='297' opacity='0.8'%3Etry { sendMessage(); } catch { retry(); }  export default function Portfolio() { return %26lt;Work/%26gt; }  if (weWorkTogether) business.goOnline();%3C/text%3E%3Ctext x='-12' y='309' opacity='0.6'%3Edef treasury(day): return sum(t.amount for t in day)  flutter build apk --release %26amp;%26amp; deploy --prod  const db = await schema(idea, { rls: true });%3C/text%3E%3Ctext x='-18' y='321' opacity='0.8'%3Econst api = routes(db).auth().validate();  export default function Portfolio() { return %26lt;Work/%26gt; }  export async function build(idea) {%3C/text%3E%3Ctext x='-12' y='333' opacity='1'%3Edef treasury(day): return sum(t.amount for t in day)  SELECT * FROM deals WHERE status = 'open';  await supabase.from('orders').insert(order);%3C/text%3E%3Ctext x='-24' y='345' opacity='0.8'%3Egit commit -m 'ship it' %26amp;%26amp; git push origin main  while (building) skills.push(learn(next()));  const db = await schema(idea, { rls: true });%3C/text%3E%3Ctext x='-24' y='357' opacity='0.8'%3Eflutter build apk --release %26amp;%26amp; deploy --prod  const db = await schema(idea, { rls: true });  SELECT * FROM deals WHERE status = 'open';%3C/text%3E%3Ctext x='-12' y='369' opacity='1'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  const db = await schema(idea, { rls: true });  SELECT * FROM deals WHERE status = 'open';%3C/text%3E%3Ctext x='-24' y='381' opacity='1'%3Etry { sendMessage(); } catch { retry(); }  export async function build(idea) {  git commit -m 'ship it' %26amp;%26amp; git push origin main%3C/text%3E%3Ctext x='-30' y='393' opacity='1'%3Efor (const shop of shops) dashboard.sync(shop);  git commit -m 'ship it' %26amp;%26amp; git push origin main  return ship(screens(api), { clients: 'real' });%3C/text%3E%3Ctext x='-24' y='405' opacity='0.6'%3Ereturn ship(screens(api), { clients: 'real' });  const total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  app.post('/pay', qr.verify, instapay.confirm);%3C/text%3E%3Ctext x='-18' y='417' opacity='0.6'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  flutter build apk --release %26amp;%26amp; deploy --prod  for (const shop of shops) dashboard.sync(shop);%3C/text%3E%3Ctext x='-30' y='429' opacity='1'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  const db = await schema(idea, { rls: true });  flutter build apk --release %26amp;%26amp; deploy --prod%3C/text%3E%3Ctext x='-30' y='441' opacity='1'%3Eapp.post('/pay', qr.verify, instapay.confirm);  return ship(screens(api), { clients: 'real' });  const db = await schema(idea, { rls: true });%3C/text%3E%3Ctext x='-24' y='453' opacity='1'%3Eexport default function Portfolio() { return %26lt;Work/%26gt; }  for (const shop of shops) dashboard.sync(shop);  export async function build(idea) {%3C/text%3E%3Ctext x='-30' y='465' opacity='1'%3Efor (const shop of shops) dashboard.sync(shop);  const db = await schema(idea, { rls: true });  flutter build apk --release %26amp;%26amp; deploy --prod%3C/text%3E%3Ctext x='-12' y='477' opacity='1'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  flutter build apk --release %26amp;%26amp; deploy --prod  export default function Portfolio() { return %26lt;Work/%26gt; }%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+[data-theme="dark"] { --code-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='480'%3E%3Cg font-family='ui-monospace,Menlo,monospace' font-size='10' fill='%23f4f4f5'%3E%3Ctext x='-30' y='9' opacity='0.6'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  const db = await schema(idea, { rls: true });  git commit -m 'ship it' %26amp;%26amp; git push origin main%3C/text%3E%3Ctext x='-12' y='21' opacity='1'%3ESELECT * FROM deals WHERE status = 'open';  await supabase.from('orders').insert(order);  app.post('/pay', qr.verify, instapay.confirm);%3C/text%3E%3Ctext x='-30' y='33' opacity='1'%3Econst total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  export default function Portfolio() { return %26lt;Work/%26gt; }  const db = await schema(idea, { rls: true });%3C/text%3E%3Ctext x='-24' y='45' opacity='0.6'%3Econst db = await schema(idea, { rls: true });  flutter build apk --release %26amp;%26amp; deploy --prod  const youssef = { role: 'engineer', city: 'Cairo' };%3C/text%3E%3Ctext x='-30' y='57' opacity='1'%3Eflutter build apk --release %26amp;%26amp; deploy --prod  export default function Portfolio() { return %26lt;Work/%26gt; }  SELECT * FROM deals WHERE status = 'open';%3C/text%3E%3Ctext x='-24' y='69' opacity='1'%3Ereceipt.scan().items.split(among: friends)  return ship(screens(api), { clients: 'real' });  if (weWorkTogether) business.goOnline();%3C/text%3E%3Ctext x='-18' y='81' opacity='1'%3Econst total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  flutter build apk --release %26amp;%26amp; deploy --prod  try { sendMessage(); } catch { retry(); }%3C/text%3E%3Ctext x='-24' y='93' opacity='0.8'%3ESELECT * FROM deals WHERE status = 'open';  if (weWorkTogether) business.goOnline();  await supabase.from('orders').insert(order);%3C/text%3E%3Ctext x='-24' y='105' opacity='0.8'%3Edef treasury(day): return sum(t.amount for t in day)  try { sendMessage(); } catch { retry(); }  app.post('/pay', qr.verify, instapay.confirm);%3C/text%3E%3Ctext x='-30' y='117' opacity='0.6'%3Ereturn ship(screens(api), { clients: 'real' });  flutter build apk --release %26amp;%26amp; deploy --prod  for (const shop of shops) dashboard.sync(shop);%3C/text%3E%3Ctext x='-12' y='129' opacity='1'%3ESELECT * FROM deals WHERE status = 'open';  while (building) skills.push(learn(next()));  const api = routes(db).auth().validate();%3C/text%3E%3Ctext x='-12' y='141' opacity='1'%3ESELECT * FROM deals WHERE status = 'open';  if (weWorkTogether) business.goOnline();  await supabase.from('orders').insert(order);%3C/text%3E%3Ctext x='-30' y='153' opacity='0.6'%3Eapp.post('/pay', qr.verify, instapay.confirm);  const total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  export default function Portfolio() { return %26lt;Work/%26gt; }%3C/text%3E%3Ctext x='-18' y='165' opacity='1'%3ESELECT * FROM deals WHERE status = 'open';  export async function build(idea) {  export default function Portfolio() { return %26lt;Work/%26gt; }%3C/text%3E%3Ctext x='-12' y='177' opacity='0.8'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  return ship(screens(api), { clients: 'real' });  def treasury(day): return sum(t.amount for t in day)%3C/text%3E%3Ctext x='-24' y='189' opacity='0.6'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  SELECT * FROM deals WHERE status = 'open';  try { sendMessage(); } catch { retry(); }%3C/text%3E%3Ctext x='-18' y='201' opacity='0.6'%3Econst api = routes(db).auth().validate();  const total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  export default function Portfolio() { return %26lt;Work/%26gt; }%3C/text%3E%3Ctext x='-18' y='213' opacity='0.8'%3Eif (weWorkTogether) business.goOnline();  export default function Portfolio() { return %26lt;Work/%26gt; }  flutter build apk --release %26amp;%26amp; deploy --prod%3C/text%3E%3Ctext x='-24' y='225' opacity='0.8'%3Econst youssef = { role: 'engineer', city: 'Cairo' };  flutter build apk --release %26amp;%26amp; deploy --prod  export async function build(idea) {%3C/text%3E%3Ctext x='-12' y='237' opacity='0.8'%3ESELECT * FROM deals WHERE status = 'open';  for (const shop of shops) dashboard.sync(shop);  while (building) skills.push(learn(next()));%3C/text%3E%3Ctext x='-24' y='249' opacity='1'%3Econst db = await schema(idea, { rls: true });  await supabase.from('orders').insert(order);  def treasury(day): return sum(t.amount for t in day)%3C/text%3E%3Ctext x='-12' y='261' opacity='1'%3Econst total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  if (weWorkTogether) business.goOnline();  const youssef = { role: 'engineer', city: 'Cairo' };%3C/text%3E%3Ctext x='-30' y='273' opacity='0.6'%3Econst total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  app.post('/pay', qr.verify, instapay.confirm);  if (weWorkTogether) business.goOnline();%3C/text%3E%3Ctext x='-30' y='285' opacity='1'%3Eif (weWorkTogether) business.goOnline();  try { sendMessage(); } catch { retry(); }  def treasury(day): return sum(t.amount for t in day)%3C/text%3E%3Ctext x='-30' y='297' opacity='1'%3Eexport default function Portfolio() { return %26lt;Work/%26gt; }  app.post('/pay', qr.verify, instapay.confirm);  SELECT * FROM deals WHERE status = 'open';%3C/text%3E%3Ctext x='-12' y='309' opacity='1'%3Egit commit -m 'ship it' %26amp;%26amp; git push origin main  const db = await schema(idea, { rls: true });  export async function build(idea) {%3C/text%3E%3Ctext x='-12' y='321' opacity='0.6'%3Eexport default function Portfolio() { return %26lt;Work/%26gt; }  await supabase.from('orders').insert(order);  SELECT * FROM deals WHERE status = 'open';%3C/text%3E%3Ctext x='-30' y='333' opacity='0.8'%3Eif (weWorkTogether) business.goOnline();  const db = await schema(idea, { rls: true });  await supabase.from('orders').insert(order);%3C/text%3E%3Ctext x='-12' y='345' opacity='0.8'%3Eexport default function Portfolio() { return %26lt;Work/%26gt; }  app.post('/pay', qr.verify, instapay.confirm);  return ship(screens(api), { clients: 'real' });%3C/text%3E%3Ctext x='-12' y='357' opacity='0.6'%3Egit commit -m 'ship it' %26amp;%26amp; git push origin main  export default function Portfolio() { return %26lt;Work/%26gt; }  const total = items.reduce((s, i) =%26gt; s %2B i.price, 0);%3C/text%3E%3Ctext x='-24' y='369' opacity='1'%3Etry { sendMessage(); } catch { retry(); }  const total = items.reduce((s, i) =%26gt; s %2B i.price, 0);  receipt.scan().items.split(among: friends)%3C/text%3E%3Ctext x='-18' y='381' opacity='0.8'%3Ereceipt.scan().items.split(among: friends)  def treasury(day): return sum(t.amount for t in day)  if (weWorkTogether) business.goOnline();%3C/text%3E%3Ctext x='-12' y='393' opacity='0.8'%3Eexport default function Portfolio() { return %26lt;Work/%26gt; }  git commit -m 'ship it' %26amp;%26amp; git push origin main  SELECT * FROM deals WHERE status = 'open';%3C/text%3E%3Ctext x='-12' y='405' opacity='0.6'%3Eawait supabase.from('orders').insert(order);  const api = routes(db).auth().validate();  const youssef = { role: 'engineer', city: 'Cairo' };%3C/text%3E%3Ctext x='-30' y='417' opacity='1'%3Eexport default function Portfolio() { return %26lt;Work/%26gt; }  export async function build(idea) {  def treasury(day): return sum(t.amount for t in day)%3C/text%3E%3Ctext x='-12' y='429' opacity='1'%3Econst db = await schema(idea, { rls: true });  while (building) skills.push(learn(next()));  export default function Portfolio() { return %26lt;Work/%26gt; }%3C/text%3E%3Ctext x='-12' y='441' opacity='1'%3Edef treasury(day): return sum(t.amount for t in day)  SELECT * FROM deals WHERE status = 'open';  try { sendMessage(); } catch { retry(); }%3C/text%3E%3Ctext x='-12' y='453' opacity='1'%3Ereturn ship(screens(api), { clients: 'real' });  app.post('/pay', qr.verify, instapay.confirm);  await supabase.from('orders').insert(order);%3C/text%3E%3Ctext x='-30' y='465' opacity='1'%3Econst api = routes(db).auth().validate();  if (weWorkTogether) business.goOnline();  await supabase.from('orders').insert(order);%3C/text%3E%3Ctext x='-24' y='477' opacity='0.8'%3Ereturn ship(screens(api), { clients: 'real' });  const youssef = { role: 'engineer', city: 'Cairo' };  export async function build(idea) {%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+.hn { --p: 0; }
+.hn-line {
+  display: block;
+  width: fit-content;
+  font-weight: 800;
+  font-size: clamp(4rem, min(14.5vw, 25svh), 14rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  color: transparent;
+  background-image:
+    radial-gradient(var(--r, 280px) circle at var(--mx, -999px) var(--my, -999px), var(--foreground), transparent 72%),
+    var(--code-tile),
+    linear-gradient(color-mix(in srgb, var(--foreground) var(--fill, 22%), transparent), color-mix(in srgb, var(--foreground) var(--fill, 22%), transparent));
+  background-size: auto, 960px 480px, auto;
+  background-position: 0 0, 0 var(--cy), 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: hn-code 40s linear infinite;
+  translate: calc(var(--p) * var(--dir, 1) * -14vw) 0;
+  opacity: calc(1 - var(--p) * 0.7);
+  will-change: translate;
 }
-/* Printed text running down the lanyard. */
-.badge-strap::after {
-  content: "</> YOUSSEF ATIA  </> YOUSSEF ATIA  </> YOUSSEF ATIA  </> YOUSSEF ATIA";
-  position: absolute; left: 50%; bottom: 6px;
-  writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg);
-  font: 600 9px/1 var(--font-mono, ui-monospace), monospace; letter-spacing: 0.2em; white-space: nowrap;
-  color: rgb(0 0 0 / 0.55);
+.hn-line + .hn-line { --dir: -1; margin-inline-start: auto; }
+[dir="rtl"] .hn-line {
+  --fill: 38%;
+  letter-spacing: 0; line-height: 1.05; font-weight: 700;
+  font-size: clamp(4.4rem, min(15vw, 23svh), 14rem);
+  background-size: auto, 640px 320px, auto;
+  background-image:
+    radial-gradient(var(--r, 280px) circle at var(--mx, -999px) var(--my, -999px), var(--foreground), transparent 72%),
+    var(--code-tile),
+    linear-gradient(color-mix(in srgb, var(--foreground) var(--fill), transparent), color-mix(in srgb, var(--foreground) var(--fill), transparent));
 }
-.badge-band {
-  background:
-    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--accent-2) 55%, transparent), transparent 60%),
-    radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--accent) 60%, transparent), transparent 60%),
-    linear-gradient(135deg, #0b1220, #0f2a2a);
+@media (max-width: 640px) {
+  .hn-line, [dir="rtl"] .hn-line { --fill: 45%; background-size: auto, 480px 240px, auto; }
 }
-.badge-card { perspective: 1400px; }
-.badge-inner { transform-style: preserve-3d; transition: transform 700ms cubic-bezier(.2,.8,.2,1); }
-.badge-inner.is-flipped { transform: rotateY(180deg); }
-.badge-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.badge-back { transform: rotateY(180deg); }
-.badge-back > div { border-radius: 1rem; }
-.badge-drop { animation: badge-drop 900ms cubic-bezier(.2,.9,.25,1.15) both; }
-@keyframes badge-drop { from { translate: 0 -60%; opacity: 0; } 40% { opacity: 1; } }
+@keyframes hn-code { to { --cy: -480px; } }
+.hn-cursor {
+  display: inline-block; width: 0.06em; height: 0.66em; margin-inline-start: 0.08em;
+  background: var(--foreground); vertical-align: baseline; animation: blink 1s steps(1) infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .badge-drop { animation: none; }
-  .badge-inner { transition: none; }
+  .hn-line { animation: none; translate: none; opacity: 1; }
+  .hn-cursor { animation: none; }
 }
 
 /* ---------- Tech logo strip ---------- */
@@ -468,7 +486,7 @@ body {
 .orbit-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .orbit-open { opacity: 0; scale: .6; transition: opacity 400ms ease, scale 400ms ease; }
 .orbit-card[data-front] .orbit-open { opacity: 1; scale: 1; }
-.orbit-card[data-front]:hover .orbit-open { background: var(--accent); color: #000; }
+.orbit-card[data-front]:hover .orbit-open { background: var(--accent); color: var(--background); }
 .orbit-floor {
   position: absolute;
   inset-inline: 15%;

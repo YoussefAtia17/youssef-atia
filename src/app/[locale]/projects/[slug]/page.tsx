@@ -184,7 +184,7 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
               )}
               <div className="flex flex-col gap-2 border-t border-border pt-5 text-sm font-medium">
                 {p.live && (
-                  <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-black hover:brightness-110">
+                  <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-background hover:brightness-110">
                     <ExternalIcon className="size-4" /> {t.live}
                   </a>
                 )}
@@ -260,7 +260,7 @@ function DemoPanel({ project: p, locale, t }: { project: Project; locale: Locale
           href={p.live}
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-medium text-black transition hover:brightness-110"
+          className="group inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-medium text-background transition hover:brightness-110"
         >
           <ExternalIcon className="size-4" /> {t.demo.cta}
           <span className="inline-block transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1">→</span>

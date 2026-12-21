@@ -82,7 +82,7 @@ export function ContactForm({ t }: { t: Labels }) {
         <button
           type="submit"
           disabled={pending || state.status === "busy"}
-          className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-medium text-black transition hover:brightness-110 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-medium text-background transition hover:brightness-110 disabled:opacity-60"
         >
           <span className="font-mono" dir="ltr">$</span> {pending || state.status === "busy" ? t.sending : t.send}
         </button>
