@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { certifications, education, experience, type Certification, type TimelineItem } from "@/content/profile";
-import { pick } from "@/content/types";
+import { pick, type Localized } from "@/content/types";
 import { Section, Tag, Window } from "../Section";
 import { TimelineProgress } from "../TimelineProgress";
 
@@ -80,34 +80,39 @@ function Certificates({ title, locale }: { title: string; locale: Locale }) {
       </div>
       <ul className="cert-shelf -mx-6 mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4">
         {certifications.map((c, i) => (
-          <CertificateCard key={c.name} cert={c} index={i} locale={locale} />
+          <CertificateCard key={c.image ?? text(c.name, locale)} cert={c} index={i} locale={locale} />
         ))}
       </ul>
     </div>
   );
 }
 
+/** Certificate fields are plain text or EN/AR. */
+const text = (v: string | Localized, locale: Locale) => (typeof v === "string" ? v : pick(v, locale));
+
 function CertificateCard({ cert, index, locale }: { cert: Certification; index: number; locale: Locale }) {
+  const name = text(cert.name, locale);
+  const issuer = text(cert.issuer, locale);
   const body = (
     <>
       <div className="relative aspect-[1.414] overflow-hidden rounded-xl border border-border bg-surface-2">
         {cert.image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={cert.image} alt={cert.name} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+          <img src={cert.image} alt={name} loading="lazy" className="size-full object-contain transition duration-500 group-hover:scale-[1.03]" />
         ) : (
           // No picture yet: a plain certificate sheet with the issuer on it.
           <div className="cert-sheet flex size-full flex-col items-center justify-center gap-2 p-6 text-center">
             <span className="font-mono text-[10px] uppercase tracking-[.3em] text-muted">Certificate</span>
-            <span className="text-lg font-semibold leading-tight">{cert.name}</span>
+            <span className="text-lg font-semibold leading-tight">{name}</span>
             <span className="mt-1 h-px w-10 bg-border" />
-            <span className="font-mono text-[11px] text-muted">{cert.issuer}</span>
+            <span className="font-mono text-[11px] text-muted">{issuer}</span>
           </div>
         )}
       </div>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-semibold leading-snug">{cert.name}</p>
-          <p className="mt-1 text-sm text-muted">{cert.issuer}</p>
+          <p className="font-semibold leading-snug"><bdi>{name}</bdi></p>
+          <p className="mt-1 text-sm text-muted"><bdi>{issuer}</bdi></p>
         </div>
         <span className="font-mono text-xs text-muted/60" dir="ltr">
           {String(index + 1).padStart(2, "0")}

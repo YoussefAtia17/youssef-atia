@@ -119,14 +119,54 @@ export const education: TimelineItem = {
 };
 
 /**
- * Certificates. Add `image` (a file in /public/certificates) to show the certificate itself,
- * and `date` / `url` (the verify link) when they're known; cards without them just leave them out.
+ * Certificates, strongest first. `image` is a file in /public/certificates, `url` the issuer's verify link.
+ * `name` and `issuer` are plain text, or EN/AR when the course has an Arabic name.
  */
-export type Certification = { name: string; issuer: string; date?: Localized; image?: string; url?: string };
+export type Certification = {
+  name: string | Localized;
+  issuer: string | Localized;
+  date?: Localized;
+  image?: string;
+  url?: string;
+};
+
+const MONTHS = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+};
+/** "Jul 2025" / "يوليو 2025" */
+const on = (year: number, month: number): Localized => ({
+  en: `${MONTHS.en[month - 1]} ${year}`,
+  ar: `${MONTHS.ar[month - 1]} ${year}`,
+});
+const img = (file: string) => `/certificates/${file}.webp`;
+const yanfaa = { en: "Yanfaa", ar: "ينفع" };
 
 export const certifications: Certification[] = [
-  { name: "Data Preparation in Excel", issuer: "DataCamp" },
-  { name: "Data Management and Analysis", issuer: "Huawei" },
-  { name: "Marketing", issuer: "HP LIFE" },
-  { name: "OOP & Data Structures", issuer: "Programming Advices" },
+  { name: "ICPC ECPC Qualifications 2025 · Honorable Mention", issuer: "ICPC", date: on(2025, 7), image: img("icpc-ecpc-2025") },
+  { name: "ICPC ACPC Kickoff 2025 · Honorable Mention", issuer: "ICPC", date: on(2025, 4), image: img("icpc-acpc-kickoff-2025") },
+  { name: "Summer Internship Program 2025", issuer: "CIB Egypt", date: on(2025, 9), image: img("cib-summer-internship") },
+  { name: "Global Banking & Markets Job Simulation", issuer: "HSBC · Forage", date: on(2024, 9), image: img("hsbc-global-banking") },
+  { name: { en: "Overview of AI", ar: "مقدمة في الذكاء الاصطناعي" }, issuer: "Huawei ICT Academy", date: on(2025, 11), image: img("huawei-ai") },
+  { name: "Data Management and Analysis", issuer: "Huawei", date: on(2025, 3), image: img("huawei-data-management") },
+  { name: "Information Representation and Data Organization", issuer: "Huawei", date: on(2025, 4), image: img("huawei-information-representation") },
+  { name: "Responsible Innovation and Trustworthy AI", issuer: "SAS", image: img("sas-trustworthy-ai") },
+  { name: "Zero Infrastructure → Azure Functions", issuer: "Microsoft Learn Student Ambassadors", image: img("azure-functions") },
+  { name: { en: "English B2+ · Upper-intermediate", ar: "إنجليزي \u2066B2+\u2069 · فوق المتوسط" }, issuer: "SmallTalk", date: on(2025, 7), image: img("smalltalk-english-b2"), url: "https://app.smalltalk2.me/cert/d4baa44b" },
+  { name: "Introduction to SQL", issuer: "DataCamp", date: on(2025, 7), image: img("datacamp-sql") },
+  { name: "Introduction to Excel", issuer: "DataCamp", date: on(2025, 8), image: img("datacamp-excel") },
+  { name: "Data Preparation in Excel", issuer: "DataCamp", date: on(2025, 9), image: img("datacamp-excel-prep") },
+  { name: "Data Visualization in Excel", issuer: "DataCamp", date: on(2025, 10), image: img("datacamp-excel-viz") },
+  { name: "Data Structures (C++) · Level 1", issuer: "ProgrammingAdvices", date: on(2025, 8), image: img("pa-data-structures") },
+  { name: "OOP as It Should Be (Concepts)", issuer: "ProgrammingAdvices", date: on(2025, 2), image: img("pa-oop") },
+  { name: "Resume Writing and Job Interviewing", issuer: "HP LIFE", date: on(2025, 4), image: img("hp-resume") },
+  { name: "Effective Business Websites", issuer: "HP LIFE", date: on(2024, 9), image: img("hp-business-websites") },
+  { name: "Selling Online", issuer: "HP LIFE", date: on(2024, 9), image: img("hp-selling-online") },
+  { name: "Unique Value Proposition", issuer: "HP LIFE", date: on(2024, 9), image: img("hp-value-proposition") },
+  { name: "Your Target Audience", issuer: "HP LIFE", date: on(2024, 9), image: img("hp-target-audience") },
+  { name: { en: "Project Management Fundamentals", ar: "أساسيات إدارة المشروعات" }, issuer: yanfaa, date: on(2026, 11), image: img("yanfaa-pm-fundamentals") },
+  { name: { en: "Project Management", ar: "إدارة المشروعات" }, issuer: yanfaa, date: on(2026, 11), image: img("yanfaa-pm") },
+  { name: "CapCut Video Editing", issuer: yanfaa, date: on(2025, 12), image: img("yanfaa-capcut") },
+  { name: "LinkedIn Profile Building", issuer: yanfaa, date: on(2025, 11), image: img("yanfaa-linkedin") },
+  { name: { en: "English · Level 1", ar: "اللغة الإنجليزية · المستوى الأول" }, issuer: yanfaa, date: on(2025, 7), image: img("yanfaa-english") },
 ];
