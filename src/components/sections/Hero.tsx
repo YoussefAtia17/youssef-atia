@@ -29,7 +29,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary["hero"
         </div>
 
         <p className="rise mt-8 font-mono text-sm text-muted sm:mt-10">
-          <span dir="ltr">{"// "}</span>
+          <span dir="ltr">{"//"}</span>{" "}
           {dict.greeting}
         </p>
         <div className="mt-3">
@@ -40,9 +40,9 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary["hero"
           <div>
             <p className="font-mono text-sm text-muted">
               {dict.cofounder}{" "}
-              <strong className="font-semibold text-foreground" dir="ltr">
+              <a href="https://unosyn.com/" target="_blank" rel="noreferrer" className="font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 transition hover:decoration-foreground" dir="ltr">
                 Unosyn
-              </strong>
+              </a>
             </p>
             <p className="mt-3 max-w-2xl text-lg text-foreground/85 sm:text-xl">{dict.tagline}</p>
 

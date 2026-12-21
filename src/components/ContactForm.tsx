@@ -84,7 +84,10 @@ export function ContactForm({ t }: { t: Labels }) {
           disabled={pending || state.status === "busy"}
           className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-medium text-background transition hover:brightness-110 disabled:opacity-60"
         >
-          <span className="font-mono" dir="ltr">$</span> {pending || state.status === "busy" ? t.sending : t.send}
+          <svg viewBox="0 0 24 24" className={`size-4 rtl:-scale-x-100 ${pending ? "animate-pulse" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+          </svg>
+          {pending || state.status === "busy" ? t.sending : t.send}
         </button>
         <p aria-live="polite" className={`text-sm ${state.status === "busy" ? "text-muted" : "text-red-500"}`}>
           {state.status === "error" && t.errors.send}

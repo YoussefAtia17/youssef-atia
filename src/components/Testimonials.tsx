@@ -10,9 +10,7 @@ export function Testimonials({ items, locale, title }: { items: Testimonial[]; l
   return (
     <section aria-label={title} className="mt-16">
       <p className="font-mono text-xs text-muted">
-        <span className="text-accent" dir="ltr">
-          {"// "}
-        </span>
+        <span className="text-accent" dir="ltr">{"//"}</span>{" "}
         {title}
       </p>
       <div className={`mt-5 grid gap-6 ${items.length > 1 ? "md:grid-cols-2" : ""}`}>

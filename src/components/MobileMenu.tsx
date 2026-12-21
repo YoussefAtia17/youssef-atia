@@ -16,18 +16,18 @@ export function MobileMenu({ links, openLabel, closeLabel }: Props) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? closeLabel : openLabel}
-        className="grid size-9 place-items-center rounded-lg border border-border transition hover:bg-surface"
+        className="glass grid size-10 place-items-center rounded-full transition hover:brightness-125"
       >
         {open ? <CloseIcon className="size-4" /> : <MenuIcon className="size-4" />}
       </button>
       {open && (
         <ul
           id="mobile-menu"
-          className="absolute inset-x-0 top-16 border-b border-border bg-background px-6 py-4 shadow-lg"
+          className="glass absolute inset-x-4 top-[4.25rem] rounded-3xl px-6 py-3"
         >
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={() => setOpen(false)} className="block py-3 text-lg">
+              <a href={l.href} onClick={() => setOpen(false)} className="block border-b border-border/50 py-3 text-lg last:border-0">
                 {l.label}
               </a>
             </li>

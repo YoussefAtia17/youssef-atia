@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { earlierProjects, featuredProjects } from "@/content/projects";
+import { featuredProjects } from "@/content/projects";
 import { pick } from "@/content/types";
 import { Section } from "../Section";
 import { ProjectRing, type RingItem, type RingText } from "../ProjectRing";
@@ -52,34 +52,6 @@ export function Projects({ locale, dict }: { locale: Locale; dict: Dict }) {
 
       <Testimonials items={testimonials} locale={locale} title={dict.testimonials} />
 
-      <div className="mt-28">
-        <p className="font-mono text-sm text-muted">
-          <span className="text-accent" dir="ltr">
-            {"// "}
-          </span>
-          {dict.earlier}
-        </p>
-        <ol className="mt-6 border-t border-border/70">
-          {earlierProjects.map((p, i) => (
-            <li
-              key={p.slug}
-              className="group relative grid gap-3 border-b border-border/70 py-7 transition-colors hover:bg-surface/40 sm:grid-cols-[3.5rem_18rem_1fr] sm:gap-6 sm:px-2"
-            >
-              <span className="absolute inset-y-0 start-0 w-px origin-top scale-y-0 bg-accent transition-transform duration-500 group-hover:scale-y-100" aria-hidden />
-              <span className="font-mono text-sm text-muted/50 transition-colors group-hover:text-accent" dir="ltr">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{pick(p.title, locale)}</h3>
-              <div>
-                <p className="text-muted">{pick(p.summary, locale)}</p>
-                <p className="mt-3 font-mono text-xs text-accent/80" dir="ltr">
-                  {p.stack.map((s) => `--${s.toLowerCase().replace(/[^a-z0-9.+#]+/g, "-")}`).join("  ")}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
     </Section>
   );
 }

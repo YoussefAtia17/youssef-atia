@@ -12,13 +12,13 @@ export const whatsappUrl = contact.whatsapp ? `https://wa.me/${contact.whatsapp}
 
 /** Big opening line of the About section. The middle part is highlighted. */
 export const lead: { en: [string, string, string]; ar: [string, string, string] } = {
-  en: ["I'm Youssef, a software engineer ", "building systems businesses rely on every day", ", while studying computer science at ECU."],
-  ar: ["أنا يوسف، Software Engineer ", "ببني أنظمة بيعتمد عليها أصحابها في شغلهم كل يوم", "، وبدرس علوم الحاسب في الجامعة المصرية الصينية."],
+  en: ["I'm Youssef, a software engineer ", "building systems businesses rely on every day", ", from the first idea to the day it runs for the client."],
+  ar: ["أنا يوسف، Software Engineer ", "ببني أنظمة بيعتمد عليها أصحابها في شغلهم كل يوم", "، من أول فكرة لحد ما يشتغل عند العميل."],
 };
 
 export const bio: Localized = {
-  en: "I've worked with shop owners and small companies on systems they use every day: a cashier app for a PlayStation caf\u00e9, a system that keeps two phone shops' cash, wallets and stock in sync, and an iOS app for a watch dealer with a back-office for the staff. I start by understanding how the work is actually done, then design the database, the backend and the interface. Where a step can be automated, like reading receipts with AI in Splitter, I add it.",
-  ar: "اشتغلت مع أصحاب محلات وشركات صغيرة على أنظمة بيستخدموها في شغلهم اليومي: كاشير لمحل بلايستيشن، وسيستم لمحلين موبايلات بيظبط الكاش والمحافظ والمخزن، وتطبيق iOS لمعرض ساعات مع لوحة إدارة للموظفين. ببدأ بفهم طريقة الشغل نفسها، وبعدها بصمّم قاعدة البيانات والباك إند والواجهة. ولما يكون فيه خطوة ممكن تتعمل أوتوماتيك، زي قراءة الفاتورة بالـ AI في Splitter، بضيفها.",
+  en: "I'm a computer science student, and I've worked with shop owners and small companies on systems they use every day: a cashier app for a PlayStation caf\u00e9, a system that keeps two phone shops' cash, wallets and stock in sync, and an iOS app for a watch dealer with a back-office for the staff. I start by understanding how the work is actually done, then design the database, the backend and the interface. Where a step can be automated, like reading receipts with AI in Splitter, I add it.",
+  ar: "أنا طالب علوم حاسب، واشتغلت مع أصحاب محلات وشركات صغيرة على أنظمة بيستخدموها في شغلهم اليومي: كاشير لمحل بلايستيشن، وسيستم لمحلين موبايلات بيظبط الكاش والمحافظ والمخزن، وتطبيق iOS لمعرض ساعات مع لوحة إدارة للموظفين. ببدأ بفهم طريقة الشغل نفسها، وبعدها بصمّم قاعدة البيانات والباك إند والواجهة. ولما يكون فيه خطوة ممكن تتعمل أوتوماتيك، زي قراءة الفاتورة بالـ AI في Splitter، بضيفها.",
 };
 
 /** What I bring, in three lines. */
@@ -118,7 +118,13 @@ export const education: TimelineItem = {
   date: { en: "Expected 2028", ar: "التخرج المتوقع 2028" },
 };
 
-export const certifications: { name: string; issuer: string }[] = [
+/**
+ * Certificates. Add `image` (a file in /public/certificates) to show the certificate itself,
+ * and `date` / `url` (the verify link) when they're known; cards without them just leave them out.
+ */
+export type Certification = { name: string; issuer: string; date?: Localized; image?: string; url?: string };
+
+export const certifications: Certification[] = [
   { name: "Data Preparation in Excel", issuer: "DataCamp" },
   { name: "Data Management and Analysis", issuer: "Huawei" },
   { name: "Marketing", issuer: "HP LIFE" },

@@ -1,16 +1,9 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { certifications, education, experience, type TimelineItem } from "@/content/profile";
+import { certifications, education, experience, type Certification, type TimelineItem } from "@/content/profile";
 import { pick } from "@/content/types";
 import { Section, Tag, Window } from "../Section";
 import { TimelineProgress } from "../TimelineProgress";
-
-/** Stable fake commit hash so each entry reads like a git log line. */
-function shortHash(text: string) {
-  let h = 2166136261;
-  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  return (h >>> 0).toString(16).padStart(8, "0").slice(0, 7);
-}
 
 export function Experience({ locale, dict }: { locale: Locale; dict: Dictionary["experience"] }) {
   return (
@@ -18,49 +11,32 @@ export function Experience({ locale, dict }: { locale: Locale; dict: Dictionary[
       <Window title="git log --oneline --graph" bodyClassName="p-5 sm:p-8">
         <TimelineProgress>
           <ol className="relative space-y-10 border-s border-dashed border-border ps-7">
-            {experience.map((item, i) => (
-              <TimelineEntry key={item.title.en} item={item} locale={locale} head={i === 0} />
+            {experience.map((item) => (
+              <TimelineEntry key={item.title.en} item={item} locale={locale} />
             ))}
           </ol>
         </TimelineProgress>
       </Window>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <Window title="education.md" bodyClassName="p-6">
+      <Window title="education.md" className="mt-6" bodyClassName="flex flex-wrap items-end justify-between gap-4 p-6">
+        <div>
           <p className="font-mono text-xs text-accent">{dict.education}</p>
           <p className="mt-3 text-lg font-semibold">{pick(education.title, locale)}</p>
           <p className="text-sm text-muted">{pick(education.place, locale)}</p>
-          <p className="mt-3 inline-block rounded-md bg-accent/10 px-2 py-1 font-mono text-xs text-accent">
-            {pick(education.date, locale)}
-          </p>
-        </Window>
-        <Window title="certifications.json" bodyClassName="p-6">
-          <p className="font-mono text-xs text-accent">{dict.certifications}</p>
-          <ul className="mt-3 divide-y divide-border text-sm">
-            {certifications.map((c) => (
-              <li key={c.name} className="flex justify-between gap-4 py-2">
-                <span>{c.name}</span>
-                <span className="font-mono text-xs text-muted">{c.issuer}</span>
-              </li>
-            ))}
-          </ul>
-        </Window>
-      </div>
+        </div>
+        <p className="rounded-md bg-accent/10 px-2 py-1 font-mono text-xs text-accent">{pick(education.date, locale)}</p>
+      </Window>
+
+      <Certificates title={dict.certifications} locale={locale} />
     </Section>
   );
 }
 
-function TimelineEntry({ item, locale, head }: { item: TimelineItem; locale: Locale; head: boolean }) {
+function TimelineEntry({ item, locale }: { item: TimelineItem; locale: Locale }) {
   return (
     <li data-exp className="exp-item relative">
       <span className="exp-dot absolute -start-[2.15rem] top-1.5 size-3 rounded-full border-2 border-muted bg-background" />
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs" dir="ltr">
-        <span className="text-[#e3b341]">{shortHash(item.title.en)}</span>
-        {head && <span className="text-accent-2">(HEAD -&gt; main)</span>}
-        <span className="text-muted" dir="auto">
-          {pick(item.date, locale)}
-        </span>
-      </p>
+      <p className="font-mono text-xs text-muted">{pick(item.date, locale)}</p>
       <h3 className="mt-2 text-lg font-semibold">{pick(item.title, locale)}</h3>
       <p className="text-sm text-accent">{pick(item.place, locale)}</p>
       {item.text && <p className="mt-2 max-w-2xl text-muted">{pick(item.text, locale)}</p>}
@@ -87,6 +63,73 @@ function TimelineEntry({ item, locale, head }: { item: TimelineItem; locale: Loc
             <Tag key={t}>{t}</Tag>
           ))}
         </div>
+      )}
+    </li>
+  );
+}
+
+/** A scrollable shelf of certificate cards: the certificate itself on top, then what it is, who issued it and when. */
+function Certificates({ title, locale }: { title: string; locale: Locale }) {
+  return (
+    <div className="mt-16">
+      <div className="flex items-baseline justify-between gap-4">
+        <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
+        <span className="font-mono text-xs text-muted" dir="ltr">
+          {String(certifications.length).padStart(2, "0")} files
+        </span>
+      </div>
+      <ul className="cert-shelf -mx-6 mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4">
+        {certifications.map((c, i) => (
+          <CertificateCard key={c.name} cert={c} index={i} locale={locale} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function CertificateCard({ cert, index, locale }: { cert: Certification; index: number; locale: Locale }) {
+  const body = (
+    <>
+      <div className="relative aspect-[1.414] overflow-hidden rounded-xl border border-border bg-surface-2">
+        {cert.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={cert.image} alt={cert.name} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+        ) : (
+          // No picture yet: a plain certificate sheet with the issuer on it.
+          <div className="cert-sheet flex size-full flex-col items-center justify-center gap-2 p-6 text-center">
+            <span className="font-mono text-[10px] uppercase tracking-[.3em] text-muted">Certificate</span>
+            <span className="text-lg font-semibold leading-tight">{cert.name}</span>
+            <span className="mt-1 h-px w-10 bg-border" />
+            <span className="font-mono text-[11px] text-muted">{cert.issuer}</span>
+          </div>
+        )}
+      </div>
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-semibold leading-snug">{cert.name}</p>
+          <p className="mt-1 text-sm text-muted">{cert.issuer}</p>
+        </div>
+        <span className="font-mono text-xs text-muted/60" dir="ltr">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+      {(cert.date || cert.url) && (
+        <p className="mt-3 flex items-center gap-3 font-mono text-xs text-muted">
+          {cert.date && <span>{pick(cert.date, locale)}</span>}
+          {cert.url && <span className="text-accent">verify ↗</span>}
+        </p>
+      )}
+    </>
+  );
+  const cls = "group block rounded-2xl border border-border bg-surface p-3 pb-4 transition hover:-translate-y-1 hover:border-foreground/25";
+  return (
+    <li className="w-[17rem] shrink-0 snap-start sm:w-[20rem]">
+      {cert.url || cert.image ? (
+        <a href={cert.url ?? cert.image} target="_blank" rel="noreferrer" className={cls}>
+          {body}
+        </a>
+      ) : (
+        <div className={cls}>{body}</div>
       )}
     </li>
   );

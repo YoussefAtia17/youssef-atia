@@ -80,7 +80,7 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
         <header className="mt-8 max-w-3xl">
           {p.badge && (
             <p className="font-mono text-xs text-accent">
-              <span dir="ltr">{"// "}</span>
+              <span dir="ltr">{"//"}</span>{" "}
               {pick(p.badge, locale)}
             </p>
           )}
@@ -242,7 +242,7 @@ function DemoPanel({ project: p, locale, t }: { project: Project; locale: Locale
           {p.demoLogins && (
             <div className="mt-5 max-w-md rounded-lg border border-border bg-background/60 font-mono text-xs">
               <p className="border-b border-border px-4 py-2 text-muted">
-                <span dir="ltr">{"// "}</span>
+                <span dir="ltr">{"//"}</span>{" "}
                 {t.demo.logins}
               </p>
               {p.demoLogins.map((l) => (

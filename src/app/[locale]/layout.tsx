@@ -10,7 +10,7 @@ import { ogLocale, siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const mono = JetBrains_Mono({ variable: "--font-mono-jb", subsets: ["latin"] });
+const mono = JetBrains_Mono({ variable: "--font-mono-jb", subsets: ["latin"], adjustFontFallback: false });
 const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-arabic",
   subsets: ["arabic"],
@@ -70,7 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <div className="scroll-progress" aria-hidden />
         <Navbar locale={locale} nav={dict.nav} />
         <main className="flex-1">{children}</main>
-        <Footer name={dict.hero.name} dict={dict.footer} locale={locale} />
+        <Footer name={dict.hero.name} dict={dict.footer} />
       </body>
     </html>
   );

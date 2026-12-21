@@ -14,7 +14,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
     <a
       href={href}
       lang={target}
-      className="rounded-lg border border-border px-3 py-1.5 text-sm transition hover:bg-surface"
+      className="glass flex h-10 items-center rounded-full px-4 text-[13px] font-medium transition hover:brightness-125"
     >
       {label}
     </a>

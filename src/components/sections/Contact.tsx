@@ -13,9 +13,7 @@ export function Contact({ dict }: { dict: Dictionary["contact"] }) {
       <div className="mx-auto mt-12 grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.3fr] lg:items-start">
         <div>
           <p className="font-mono text-sm text-muted">
-            <span className="text-accent" dir="ltr">
-              {"// "}
-            </span>
+            <span className="text-accent" dir="ltr">{"//"}</span>{" "}
             {dict.form.or}
           </p>
           <ul className="mt-6 border-t border-border/70">
@@ -23,7 +21,7 @@ export function Contact({ dict }: { dict: Dictionary["contact"] }) {
               whatsappUrl && { href: whatsappUrl, icon: <WhatsAppIcon className="size-5 text-[#25d366]" />, label: dict.whatsapp, ext: true },
               { href: `mailto:${contact.email}`, icon: <MailIcon className="size-5 text-accent" />, label: <span dir="ltr">{contact.email}</span> },
               { href: contact.github, icon: <GithubIcon className="size-5 text-accent" />, label: <span dir="ltr">github.com/YoussefAtia17</span>, ext: true },
-              { href: contact.cv, icon: <DownloadIcon className="size-5 text-accent" />, label: <>{dict.cv} <span className="font-mono text-xs text-muted">PDF</span></>, download: true },
+              { href: contact.cv, icon: <DownloadIcon className="size-5 text-accent" />, label: <span className="inline-flex items-center gap-2.5">{dict.cv}<span className="rounded border border-border px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted" dir="ltr">PDF</span></span>, download: true },
             ]
               .filter((l) => !!l)
               .map((l, i) => (
