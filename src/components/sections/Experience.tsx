@@ -14,7 +14,7 @@ function shortHash(text: string) {
 
 export function Experience({ locale, dict }: { locale: Locale; dict: Dictionary["experience"] }) {
   return (
-    <Section id="experience" index="03" title={dict.title}>
+    <Section id="experience" index="03" title={dict.title} code={{ kw: "while", rest: "(learning) {" }}>
       <Window title="git log --oneline --graph" bodyClassName="p-5 sm:p-8">
         <TimelineProgress>
           <ol className="relative space-y-10 border-s border-dashed border-border ps-7">

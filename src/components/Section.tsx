@@ -1,11 +1,33 @@
 import type { ReactNode } from "react";
 
-type Props = { id: string; index: string; title: string; subtitle?: string; children: ReactNode };
+/** A line of code shown above the title, e.g. { kw: "class", rest: "Youssef {" }. A closing } ends the section. */
+export type CodeLine = { kw: string; rest: string };
+type Props = { id: string; index: string; title: string; subtitle?: string; code?: CodeLine; children: ReactNode };
 
-export function Section({ id, index, title, subtitle, children }: Props) {
+export function CodeEyebrow({ code }: { code: CodeLine }) {
+  return (
+    <p className="mb-4 font-mono text-sm text-muted sm:text-base" aria-hidden>
+      <span dir="ltr" className="inline-block">
+        <span className="code-kw inline-block font-semibold text-accent">{code.kw}</span>{" "}
+        <span className="code-rest inline-block">{code.rest}</span>
+      </span>
+    </p>
+  );
+}
+
+export function CodeClose() {
+  return (
+    <p className="code-close mt-16 font-mono text-lg text-muted/70" aria-hidden>
+      {"}"}
+    </p>
+  );
+}
+
+export function Section({ id, index, title, subtitle, code, children }: Props) {
   return (
     <section id={id} className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
+        {code && <CodeEyebrow code={code} />}
         <div className="flex items-center gap-4">
           <span className="font-mono text-sm text-accent" dir="ltr">
             {index}.
@@ -15,6 +37,7 @@ export function Section({ id, index, title, subtitle, children }: Props) {
         </div>
         {subtitle && <p className="mt-3 max-w-2xl text-muted">{subtitle}</p>}
         <div className="mt-12">{children}</div>
+        {code && <CodeClose />}
       </div>
     </section>
   );

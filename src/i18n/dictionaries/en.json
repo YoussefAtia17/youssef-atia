@@ -48,8 +48,8 @@
     "photoAlt": "Youssef Atia in a dark suit"
   },
   "projects": {
-    "title": "Projects",
-    "subtitle": "Things I've built for real clients, competitions and my own products.",
+    "title": "Selected work",
+    "subtitle": "Things I've built for real clients, competitions and my own products. Spin the ring and open any one.",
     "live": "Live demo",
     "code": "Code",
     "privateCode": "Private code",
@@ -71,7 +71,7 @@
     "openImage": "Open full size",
     "close": "Close",
     "next": "Next screenshot",
-    "prev": "Previous screenshot",
+    "prev": "Previous project",
     "featured": "Featured",
     "filters": {
       "all": "all",
@@ -100,9 +100,14 @@
     },
     "nav": "More projects",
     "prevProject": "Previous",
-    "nextProject": "Next",
+    "nextProject": "Next project",
     "testimonials": "What clients say",
-    "preview": "▶ preview"
+    "preview": "▶ preview",
+    "ringHint": "Drag, swipe or use the arrows. Tap the front card to open it.",
+    "open": "Open",
+    "description": "What it does",
+    "caseStudy": "Full case study",
+    "of": "of"
   },
   "experience": {
     "title": "Experience",
@@ -144,6 +149,25 @@
     "line1": "Got an idea?",
     "line2": "Let's build it.",
     "button": "Start a project",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "cond": "you work with us",
+    "lines": [
+      {
+        "code": "build(yourSystem);",
+        "comment": "made around how your business actually runs"
+      },
+      {
+        "code": "ship(partByPart);",
+        "comment": "you try every part as soon as it is ready"
+      },
+      {
+        "code": "support.afterLaunch();",
+        "comment": "and we stay with you once it is live"
+      }
+    ],
+    "elseCode": "keepDoingItByHand();",
+    "elseComment": "the other option",
+    "scroll": "keep scrolling",
+    "label": "If you work with us"
   }
 }

@@ -6,7 +6,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
 import { Contact } from "@/components/sections/Contact";
 import { TechMarquee } from "@/components/TechMarquee";
-import { BigCta } from "@/components/BigCta";
+import { IfScene } from "@/components/IfScene";
 import { skillGroups } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
 
@@ -40,7 +40,7 @@ export default async function Home() {
       <About locale={locale} dict={dict.about} />
       <Projects locale={locale} dict={dict.projects} />
       <Experience locale={locale} dict={dict.experience} />
-      <BigCta dict={dict.cta} />
+      <IfScene dict={dict.cta} />
       <Contact dict={dict.contact} />
     </>
   );

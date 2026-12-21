@@ -238,33 +238,6 @@ body {
   .filter-in { animation: none; }
 }
 
-/* ---------- Stacked project panels ---------- */
-.stack-num {
-  background: linear-gradient(180deg, var(--foreground) 10%, color-mix(in srgb, var(--foreground) 12%, transparent) 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  opacity: 0.9;
-}
-/* Stick and pile up only where a whole panel fits on screen. */
-@media (min-width: 768px) and (min-height: 700px) {
-  .stack-list > [data-stack] {
-    position: sticky;
-  }
-  .stack-list .stack-card {
-    transform-origin: 50% 0;
-  }
-  .stack-list > [data-covered] .stack-card {
-    transform: scale(0.96);
-    filter: brightness(0.55) saturate(0.7);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stack-list > [data-covered] .stack-card {
-    transform: none;
-  }
-}
-
 /* ---------- Hanging ID badge ---------- */
 .badge-strap {
   position: relative;
@@ -329,30 +302,7 @@ body {
   .exp-line, .exp-item, .exp-dot { transition: none; }
 }
 
-/* ---------- Closing call to action ---------- */
-.cta-fill {
-  background: linear-gradient(90deg, var(--foreground) 0 50%, color-mix(in srgb, var(--foreground) 14%, transparent) 50% 100%);
-  background-size: 200% 100%;
-  background-position: 0 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-[dir="rtl"] .cta-fill {
-  background-image: linear-gradient(270deg, var(--foreground) 0 50%, color-mix(in srgb, var(--foreground) 14%, transparent) 50% 100%);
-  background-position: 100% 0;
-}
-@supports (animation-timeline: view()) {
-  .cta-fill { animation: cta-fill linear both; animation-timeline: view(); animation-range: entry 40% cover 55%; }
-  [dir="rtl"] .cta-fill { animation-name: cta-fill-rtl; }
-}
-@keyframes cta-fill { from { background-position: 100% 0; } to { background-position: 0 0; } }
-@keyframes cta-fill-rtl { from { background-position: 0 0; } to { background-position: 100% 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .cta-fill { animation: none; }
-}
-
-/* ---------- Architecture diagrams (project pages) ---------- */
+/* ---------- Architecture diagrams ---------- */
 .arch-edge {
   stroke: color-mix(in srgb, var(--foreground) 22%, transparent);
   stroke-width: 1.4;
@@ -423,3 +373,140 @@ body {
 }
 @media (min-width: 640px) { .cofounder { font-size: 1.15rem; } }
 @media (prefers-reduced-motion: reduce) { .cofounder { animation: none; } }
+
+/* ---------- if (you work with us) { ... } scroll scene ----------
+   IfScene.tsx sets --a (giant if flies into the code), --b (condition types in), --l0..2 (body
+   lines), --d (else branch), --s (strike), --cta. All 0 → 1. */
+.if-scene {
+  height: 420vh;
+  --a: 0; --b: 0; --l0: 0; --l1: 0; --l2: 0; --d: 0; --s: 0; --cta: 0;
+  --dx: 0px; --dy: 0px; --k: 0.1; --cw: 12em;
+}
+.if-big { font-size: clamp(7rem, 30vw, 24rem); line-height: 1; letter-spacing: -0.06em; }
+.if-big-word {
+  transform-origin: 50% 50%;
+  translate: calc(var(--a) * var(--dx)) calc(var(--a) * var(--dy));
+  scale: calc(1 + (var(--k) - 1) * var(--a));
+  opacity: calc(1 - clamp(0, (var(--a) - 0.97) * 40, 1));
+  text-shadow: 0 0 80px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.if-big-parens { opacity: calc(1 - var(--a) * 2.5); display: inline-block; translate: calc(var(--a) * 1.2em) 0; }
+.if-scroll { opacity: calc(1 - var(--a) * 4); }
+.if-kw { opacity: clamp(0, (var(--a) - 0.97) * 40, 1); }
+.if-paren, .if-brace { opacity: clamp(0, (var(--a) - 0.6) * 2.5, 1); }
+.if-brace { opacity: calc(clamp(0, (var(--a) - 0.6) * 2.5, 1) * (0.3 + 0.7 * var(--b))); }
+.if-cond-wrap { width: calc(var(--b) * var(--cw)); }
+.if-cond { padding-inline: .15em; }
+.if-caret {
+  display: inline-block; width: 2px; height: 1.05em; margin-inline: 1px; vertical-align: -0.15em;
+  background: var(--accent);
+  opacity: calc(clamp(0, (var(--a) - 0.97) * 40, 1) * (1 - var(--l0)));
+  animation: blink 1s steps(1) infinite;
+}
+.if-line { opacity: var(--l); translate: calc((1 - var(--l)) * 1.5rem) 0; }
+.if-else { opacity: var(--d); translate: 0 calc((1 - var(--d)) * 1rem); }
+.if-strike::after {
+  content: ""; position: absolute; inset-inline-start: 0; top: 52%; height: 2px; border-radius: 2px;
+  width: calc(var(--s) * 100%); background: color-mix(in srgb, #ff5f57 80%, transparent);
+}
+.if-cta { opacity: var(--cta); translate: 0 calc((1 - var(--cta)) * 1rem); }
+.if-scene:not(.if-static, [data-cta]) .if-cta { visibility: hidden; }
+/* Reduced motion: no pinning, just the finished code. */
+.if-static { height: auto; --a: 1; --b: 1; --l0: 1; --l1: 1; --l2: 1; --d: 1; --s: 1; --cta: 1; }
+.if-static .if-stage { position: relative; height: auto; padding-block: 6rem; }
+.if-static .if-big, .if-static .if-scroll { display: none; }
+.if-static .if-cond-wrap { width: auto; }
+
+/* ---------- Project ring (ProjectRing.tsx) ---------- */
+.orbit-stage {
+  --w: min(70vw, 400px);
+  --h: calc(var(--w) * 0.625 + 6rem);
+  --r: calc(var(--w) / 2 / tan(calc(180deg / var(--n))) + 2.5rem);
+  height: calc(var(--h) + 5rem);
+  perspective: 1700px;
+  perspective-origin: 50% 35%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.orbit-stage:active { cursor: grabbing; }
+.orbit {
+  --drag: 0deg;
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 2rem;
+  width: var(--w);
+  height: var(--h);
+  margin-inline-start: calc(var(--w) / -2);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transform: translateZ(calc(-1 * var(--r))) rotateX(-5deg) rotateY(calc(var(--rot) + var(--drag)));
+  transition: transform 950ms cubic-bezier(.2, .8, .2, 1);
+}
+.orbit[data-dragging] { transition: none; }
+.orbit-card {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: auto;
+  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));
+  transition: opacity 700ms ease, border-color 400ms ease, box-shadow 400ms ease;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+}
+.orbit-card[data-front] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 45%, transparent), 0 30px 60px -30px rgba(0, 0, 0, .6);
+}
+.orbit-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.orbit-open { opacity: 0; scale: .6; transition: opacity 400ms ease, scale 400ms ease; }
+.orbit-card[data-front] .orbit-open { opacity: 1; scale: 1; }
+.orbit-card[data-front]:hover .orbit-open { background: var(--accent); color: #000; }
+.orbit-floor {
+  position: absolute;
+  inset-inline: 10%;
+  bottom: 0;
+  height: 6rem;
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+  filter: blur(18px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit { transition-duration: 1ms; }
+}
+
+/* Opening a project: the preview morphs out of the ring, the page behind fades. */
+:root.vt-work::view-transition-old(root),
+:root.vt-work::view-transition-new(root) { animation: vt-work-fade 420ms ease both; }
+:root.vt-work::view-transition-old(root) { animation-direction: reverse; }
+:root.vt-work::view-transition-group(work-media) {
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(.2, .85, .2, 1);
+}
+@keyframes vt-work-fade { from { opacity: 0; } }
+.work-backdrop { animation: lightbox-fade 300ms ease-out; }
+.work-body { animation: work-up 500ms 150ms cubic-bezier(.2, .8, .2, 1) both; }
+.work-tool { animation: work-up 420ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes work-up { from { opacity: 0; translate: 0 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .work-backdrop, .work-body, .work-tool { animation: none; }
+}
+
+/* ---------- Code eyebrows on section titles (Section.tsx) ---------- */
+@supports (animation-timeline: view()) {
+  .code-kw { animation: code-kw linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  .code-rest { animation: code-type linear both; animation-timeline: view(); animation-range: entry 30% cover 35%; }
+  .code-close { animation: code-close linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+}
+@keyframes code-kw { from { opacity: 0; translate: -2.5em 0; filter: blur(4px); } }
+@keyframes code-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes code-close { from { opacity: 0; translate: 0 -.5em; } }
+@media (prefers-reduced-motion: reduce) {
+  .code-kw, .code-rest, .code-close { animation: none; }
+}
+/* Arabic condition types from the right: keep its first words in view while the box widens. */
+[dir="rtl"] .if-cond-wrap { display: inline-flex; justify-content: flex-end; vertical-align: bottom; }

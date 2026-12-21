@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import { contact, whatsappUrl } from "@/content/profile";
 import { ContactForm } from "../ContactForm";
-import { Window } from "../Section";
+import { CodeEyebrow, Window } from "../Section";
 import { DownloadIcon, GithubIcon, MailIcon, WhatsAppIcon } from "../icons";
 
 export function Contact({ dict }: { dict: Dictionary["contact"] }) {
@@ -10,13 +10,21 @@ export function Contact({ dict }: { dict: Dictionary["contact"] }) {
       <div className="glow absolute -bottom-40 start-1/2 -z-10 size-[36rem] -translate-x-1/2 rtl:translate-x-1/2" aria-hidden />
       <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.3fr] lg:items-start">
         <div>
+          <CodeEyebrow code={{ kw: "try", rest: "{ sendMessage(); }" }} />
           <span className="font-mono text-sm text-accent" dir="ltr">
             04.
           </span>
           <h2 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">{dict.title}</h2>
           <p className="mt-5 max-w-md text-lg text-muted">{dict.text}</p>
 
-          <p className="mt-10 font-mono text-xs text-muted">{dict.form.or}</p>
+          <p className="mt-10 font-mono text-xs text-muted">
+            <span dir="ltr" className="text-accent">
+              catch
+            </span>{" "}
+            <span dir="ltr">{"{ "}</span>
+            {dict.form.or}
+            <span dir="ltr">{" }"}</span>
+          </p>
           <div className="mt-3 flex flex-col gap-3 text-sm font-medium">
             {whatsappUrl && (
               <a

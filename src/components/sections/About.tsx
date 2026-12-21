@@ -24,7 +24,7 @@ const pillarIcons: Record<(typeof pillars)[number]["key"], React.ReactNode> = {
 export function About({ locale, dict }: { locale: Locale; dict: Dictionary["about"] }) {
   const [before, accent, after] = lead[locale];
   return (
-    <Section id="about" index="01" title={dict.title}>
+    <Section id="about" index="01" title={dict.title} code={{ kw: "class", rest: "Youssef extends SoftwareEngineer {" }}>
       <div className="grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-14">
         {/* Portrait with a soft accent glow, pinned while the text scrolls past. */}
         <figure className="relative mx-auto w-full max-w-sm lg:sticky lg:top-24 lg:self-start">
