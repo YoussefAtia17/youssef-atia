@@ -5,6 +5,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Intro } from "@/components/Intro";
 import { ogLocale, siteUrl } from "@/lib/site";
 import "../globals.css";
 
@@ -64,6 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <Intro name={dict.hero.name} />
         <AmbientBackground />
         <div className="scroll-progress" aria-hidden />
         <Navbar locale={locale} nav={dict.nav} />

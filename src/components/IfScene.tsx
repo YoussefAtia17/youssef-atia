@@ -129,13 +129,23 @@ export function IfScene({ dict, rtl }: { dict: Dict; rtl: boolean }) {
 
           <ul className="mt-10 space-y-5 sm:mt-12">
             {dict.points.map((point, i) => (
-              <li key={point} className="if-line flex items-start gap-4 text-lg leading-snug sm:text-2xl" style={{ "--l": `var(--l${i})` } as React.CSSProperties}>
+              <li key={point} className="if-line flex items-start gap-4 text-lg leading-snug text-foreground/80 sm:text-2xl" style={{ "--l": `var(--l${i})` } as React.CSSProperties}>
                 <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent sm:mt-1 sm:size-8" aria-hidden>
                   <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3.5 8.5l3 3 6-7" />
+                    <path className="if-check" pathLength={1} d="M3.5 8.5l3 3 6-7" />
                   </svg>
                 </span>
-                <span>{point}</span>
+                <span>
+                  {point.split("**").map((part, j) =>
+                    j % 2 ? (
+                      <span key={j} className="if-mark relative whitespace-nowrap text-foreground">
+                        {part}
+                      </span>
+                    ) : (
+                      part
+                    ),
+                  )}
+                </span>
               </li>
             ))}
           </ul>

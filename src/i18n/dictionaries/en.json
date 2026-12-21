@@ -149,15 +149,15 @@
     "button": "Start a project",
     "whatsapp": "WhatsApp",
     "word": "if",
-    "cond": "you work with us",
+    "cond": "we work together",
     "points": [
-      "Your system is built around how your business actually runs.",
-      "You try every part as soon as it's ready, not only at the end.",
-      "And we stay with you after launch."
+      "You get a system built around **how your business really works**, not a ready-made template.",
+      "You **see progress every week** and try each part as soon as it's ready.",
+      "After launch we **stay with you** to fix, improve and grow it."
     ],
     "elseLead": "If not,",
-    "elseRest": "you keep doing it all by hand.",
+    "elseRest": "it all stays on paper, WhatsApp and Excel.",
     "scroll": "keep scrolling",
-    "label": "If you work with us"
+    "label": "If we work together"
   }
 }

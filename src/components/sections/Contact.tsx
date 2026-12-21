@@ -12,47 +12,41 @@ export function Contact({ dict }: { dict: Dictionary["contact"] }) {
       <CodeIntro id="contact" index="04" title={dict.title} subtitle={dict.text} code={{ pre: "try { ", word: "sendMessage", rest: "(); }" }} />
       <div className="mx-auto mt-12 grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.3fr] lg:items-start">
         <div>
-          <p className="font-mono text-xs text-muted">
-            <span dir="ltr" className="text-accent">
-              catch
-            </span>{" "}
-            <span dir="ltr">{"{ "}</span>
+          <p className="font-mono text-sm text-muted">
+            <span className="text-accent" dir="ltr">
+              {"// "}
+            </span>
             {dict.form.or}
-            <span dir="ltr">{" }"}</span>
           </p>
-          <div className="mt-3 flex flex-col gap-3 text-sm font-medium">
-            {whatsappUrl && (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex w-fit items-center gap-3 rounded-lg border border-[#25d366]/40 bg-[#25d366]/10 px-4 py-2.5 text-[#25d366] transition hover:bg-[#25d366]/20"
-              >
-                <WhatsAppIcon className="size-4" /> {dict.whatsapp}
-              </a>
-            )}
-            <a
-              href={`mailto:${contact.email}`}
-              className="inline-flex w-fit items-center gap-3 rounded-lg border border-border bg-surface px-4 py-2.5 transition hover:border-accent/50"
-            >
-              <MailIcon className="size-4 text-accent" /> <span dir="ltr">{contact.email}</span>
-            </a>
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex w-fit items-center gap-3 rounded-lg border border-border bg-surface px-4 py-2.5 transition hover:border-accent/50"
-            >
-              <GithubIcon className="size-4 text-accent" /> <span dir="ltr">github.com/YoussefAtia17</span>
-            </a>
-            <a
-              href={contact.cv}
-              download
-              className="inline-flex w-fit items-center gap-3 rounded-lg border border-border bg-surface px-4 py-2.5 transition hover:border-accent/50"
-            >
-              <DownloadIcon className="size-4 text-accent" /> {dict.cv} <span className="font-mono text-xs text-muted">PDF</span>
-            </a>
-          </div>
+          <ul className="mt-6 border-t border-border/70">
+            {[
+              whatsappUrl && { href: whatsappUrl, icon: <WhatsAppIcon className="size-5 text-[#25d366]" />, label: dict.whatsapp, ext: true },
+              { href: `mailto:${contact.email}`, icon: <MailIcon className="size-5 text-accent" />, label: <span dir="ltr">{contact.email}</span> },
+              { href: contact.github, icon: <GithubIcon className="size-5 text-accent" />, label: <span dir="ltr">github.com/YoussefAtia17</span>, ext: true },
+              { href: contact.cv, icon: <DownloadIcon className="size-5 text-accent" />, label: <>{dict.cv} <span className="font-mono text-xs text-muted">PDF</span></>, download: true },
+            ]
+              .filter((l) => !!l)
+              .map((l, i) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    {...(l.ext ? { target: "_blank", rel: "noreferrer" } : {})}
+                    {...(l.download ? { download: true } : {})}
+                    className="group relative flex items-center gap-4 border-b border-border/70 py-5 text-lg font-medium transition-colors hover:bg-surface/40 sm:px-2"
+                  >
+                    <span className="absolute inset-y-0 start-0 w-px origin-top scale-y-0 bg-accent transition-transform duration-500 group-hover:scale-y-100" aria-hidden />
+                    <span className="font-mono text-sm text-muted/50 transition-colors group-hover:text-accent" dir="ltr">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {l.icon}
+                    <span className="min-w-0 flex-1 truncate">{l.label}</span>
+                    <span className="text-muted transition group-hover:translate-x-1 group-hover:text-accent rtl:-scale-x-100 rtl:group-hover:-translate-x-1" aria-hidden>
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+          </ul>
         </div>
 
         <Window title="./contact.sh" className="relative">
