@@ -10,6 +10,7 @@ import { Tag, Window } from "@/components/Section";
 import { ogLocale } from "@/lib/site";
 import { ExternalIcon, GithubIcon, LockIcon } from "@/components/icons";
 import { Gallery } from "@/components/Gallery";
+import { PreviewPlayer } from "@/components/PreviewPlayer";
 import { CopyButton } from "@/components/CopyButton";
 import { Testimonials } from "@/components/Testimonials";
 import { testimonials } from "@/content/testimonials";
@@ -89,7 +90,16 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
         </header>
 
         <Window title={`${p.slug} — preview`} className="mt-10">
-          {p.image ? (
+          {p.previews || p.video ? (
+            <PreviewPlayer
+              t={t.player}
+              clips={
+                p.previews
+                  ? p.previews.map((c) => ({ label: pick(c.label, locale), src: c.src, poster: c.poster }))
+                  : [{ src: p.video!, poster: p.image }]
+              }
+            />
+          ) : p.image ? (
             <Image src={p.image} alt={title} width={1600} height={900} quality={90} priority sizes="(min-width: 1152px) 1104px, 100vw" className="h-auto w-full" />
           ) : (
             <div className={`grid aspect-[16/9] place-items-center bg-gradient-to-br ${p.cover}`}>
@@ -186,6 +196,11 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
                 {p.live && (
                   <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-background hover:brightness-110">
                     <ExternalIcon className="size-4" /> {t.live}
+                  </a>
+                )}
+                {p.site && (
+                  <a href={p.site} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-background hover:brightness-110">
+                    <ExternalIcon className="size-4" /> {t.site}
                   </a>
                 )}
                 {p.github && (

@@ -52,6 +52,8 @@
     "title": "Selected work",
     "subtitle": "Things I've built for real clients, competitions and my own products. Spin the ring and open any one.",
     "live": "Live demo",
+    "site": "Visit the site",
+    "player": { "play": "Play", "pause": "Pause", "seek": "Seek" },
     "code": "Code",
     "privateCode": "Private code",
     "role": "My role",

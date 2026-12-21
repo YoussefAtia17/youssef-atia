@@ -10,6 +10,8 @@ export type Project = {
   /** Your part when it was a team project. */
   role?: Localized;
   live?: string;
+  /** The client's real, public site (not a demo): shown as "Visit the site". */
+  site?: string;
   github?: string;
   /** Used by the filter tabs on the home page. */
   kinds: ProjectKind[];
@@ -25,6 +27,8 @@ export type Project = {
   image?: string;
   /** Short muted clip of the demo in use; plays over the card cover on hover. */
   video?: string;
+  /** Longer clips with play/pause and seek, shown as tabs in the preview. Falls back to `video`. */
+  previews?: { label: Localized; src: string; poster?: string }[];
   /** Extra screenshots shown on the details page. */
   gallery?: string[];
   details: ProjectDetails;
@@ -136,7 +140,13 @@ export const featuredProjects: Project[] = [
     },
     badge: { en: "Client · Saudi Arabia", ar: "عميل · السعودية" },
     stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Apple Wallet", "Google Wallet", "SwiftUI", "Google Cloud"],
-    live: "https://maab-cards.com",
+    site: "https://maab-cards.com",
+    previews: [
+      { label: { en: "Mobile", ar: "الموبايل" }, src: "/projects/maab/clips/mobile.mp4", poster: "/projects/maab/clips/mobile.webp" },
+      { label: { en: "Desktop", ar: "الديسكتوب" }, src: "/projects/maab/clips/desktop.mp4", poster: "/projects/maab/clips/desktop.webp" },
+      { label: { en: "Loyalty cards", ar: "بطاقات الولاء" }, src: "/projects/maab/clips/cards.mp4", poster: "/projects/maab/clips/cards.webp" },
+      { label: { en: "Hayyak pager", ar: "نداء الطلبات «حيّاك»" }, src: "/projects/maab/clips/pager.mp4", poster: "/projects/maab/clips/pager.webp" },
+    ],
     cover: "from-amber-300 to-emerald-800",
     image: "/projects/maab/00_cover.webp",
     gallery: [
@@ -455,7 +465,7 @@ export const featuredProjects: Project[] = [
     },
     badge: { en: "Client · Egypt", ar: "عميل · مصر" },
     stack: ["JavaScript", "Supabase", "PostgreSQL", "Edge Functions", "Telegram Bot", "Meta CAPI", "Vercel"],
-    live: "https://abo-ngila.vercel.app",
+    site: "https://abo-ngila.vercel.app",
     cover: "from-amber-400 to-red-600",
     image: "/projects/abo-ngila/00_cover.webp",
     gallery: [

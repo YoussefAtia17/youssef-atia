@@ -22,6 +22,12 @@ export function Projects({ locale, dict }: { locale: Locale; dict: Dict }) {
     video: p.video,
     cover: p.cover,
     live: p.live,
+    site: p.site,
+    clips: p.previews
+      ? p.previews.map((c) => ({ label: pick(c.label, locale), src: c.src, poster: c.poster }))
+      : p.video
+        ? [{ src: p.video, poster: p.image }]
+        : undefined,
     github: p.github,
     privateCode: p.privateCode,
     href: `/${locale}/projects/${p.slug}`,
@@ -36,6 +42,8 @@ export function Projects({ locale, dict }: { locale: Locale; dict: Dict }) {
     stack: dict.stack,
     caseStudy: dict.caseStudy,
     live: dict.live,
+    site: dict.site,
+    player: dict.player,
     code: dict.code,
     privateCode: dict.privateCode,
     of: dict.of,

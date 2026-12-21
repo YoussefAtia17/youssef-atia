@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ExternalIcon, GithubIcon, LockIcon } from "./icons";
+import { PreviewPlayer, type Clip, type PlayerText } from "./PreviewPlayer";
 
 export type RingItem = {
   slug: string;
@@ -18,6 +19,9 @@ export type RingItem = {
   video?: string;
   cover: string;
   live?: string;
+  site?: string;
+  /** Clips for the player in the opened view (falls back to `video`). */
+  clips?: Clip[];
   github?: string;
   privateCode?: boolean;
   href: string;
@@ -33,6 +37,8 @@ export type RingText = {
   stack: string;
   caseStudy: string;
   live: string;
+  site: string;
+  player: PlayerText;
   code: string;
   privateCode: string;
   of: string;
@@ -475,23 +481,17 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
                 </button>
               </div>
 
-              <div className={`relative aspect-video w-full overflow-hidden bg-gradient-to-br ${shown.cover}`} style={{ viewTransitionName: "work-media" }}>
-                {shown.image && (
-                  <Image quality={90} src={shown.image} alt={shown.title} fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover object-top" />
-                )}
-                {shown.video && (
-                  <video
-                    src={shown.video}
-                    muted
-                    loop
-                    playsInline
-                    autoPlay
-                    aria-hidden
-                    tabIndex={-1}
-                    className="absolute inset-0 size-full object-cover object-top"
-                  />
-                )}
-              </div>
+              {shown.clips?.length ? (
+                <div style={{ viewTransitionName: "work-media" }}>
+                  <PreviewPlayer key={shown.slug} clips={shown.clips} t={t.player} />
+                </div>
+              ) : (
+                <div className={`relative aspect-video w-full overflow-hidden bg-gradient-to-br ${shown.cover}`} style={{ viewTransitionName: "work-media" }}>
+                  {shown.image && (
+                    <Image quality={90} src={shown.image} alt={shown.title} fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover object-top" />
+                  )}
+                </div>
+              )}
 
               <div className="work-body grid gap-8 p-5 sm:p-8 md:grid-cols-[1.6fr_1fr]">
                 <div>
@@ -531,6 +531,19 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
                         className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-accent transition hover:bg-accent/20"
                       >
                         <ExternalIcon className="size-3.5" /> {t.live}
+                      </a>
+                    )}
+                    {shown.site && (
+                      <a
+                        href={shown.site}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-accent transition hover:bg-accent/20"
+                      >
+                        <ExternalIcon className="size-3.5" /> {t.site}
+                        <span className="text-accent/70" dir="ltr">
+                          {new URL(shown.site).host}
+                        </span>
                       </a>
                     )}
                     {shown.github && (
