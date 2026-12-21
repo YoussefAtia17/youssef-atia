@@ -42,7 +42,7 @@ export function Projects({ locale, dict }: { locale: Locale; dict: Dict }) {
   };
 
   return (
-    <Section id="projects" index="02" title={dict.title} subtitle={dict.subtitle} code={{ kw: "for", rest: "(const project of work) {" }}>
+    <Section id="projects" index="02" title={dict.title} subtitle={dict.subtitle} code={{ pre: "const ", word: "myWork", rest: " = [" }} close="];">
       <ProjectRing items={items} t={t} rtl={locale === "ar"} />
       <p className="mt-4 text-center text-xs text-muted sm:hidden">{dict.ringHint}</p>
 

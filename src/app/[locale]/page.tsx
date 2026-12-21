@@ -40,7 +40,7 @@ export default async function Home() {
       <About locale={locale} dict={dict.about} />
       <Projects locale={locale} dict={dict.projects} />
       <Experience locale={locale} dict={dict.experience} />
-      <IfScene dict={dict.cta} />
+      <IfScene dict={dict.cta} rtl={locale === "ar"} />
       <Contact dict={dict.contact} />
     </>
   );

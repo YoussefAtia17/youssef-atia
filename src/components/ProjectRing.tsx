@@ -38,35 +38,104 @@ export type RingText = {
   of: string;
 };
 
-const DRAG_DEG_PER_PX = 0.22;
-const fade = [1, 0.7, 0.3, 0.06, 0];
+const MIN_SCALE = 0.4;
+const wrap = (v: number, n: number) => ((((v + n / 2) % n) + n) % n) - n / 2;
 
 /**
- * The projects as a 3D ring of cards. Spin it with the arrows, a drag or swipe, or the arrow keys.
+ * The projects as a ring you look at from slightly above: the one in front is big and plays its
+ * clip, the rest sit around it, smaller and dimmer, with the back of the ring showing above it.
+ * Spin it with the arrows, a drag or swipe, or the arrow keys; the ring leans after the mouse.
  * Tapping the card in front grows its preview into the middle of the screen (a view transition
  * where supported), with what the project does underneath and the tools beside it.
+ * Cards are laid out flat (2D transforms set each frame), so clicks land on the card you see.
  */
 export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText; rtl: boolean }) {
   const n = items.length;
-  const step = 360 / n;
   const sign = rtl ? -1 : 1;
   const [turn, setTurn] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   const active = ((turn % n) + n) % n;
 
   const section = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const media = useRef<(HTMLDivElement | null)[]>([]);
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const closeBtn = useRef<HTMLButtonElement>(null);
-  const drag = useRef({ x: 0, on: false, moved: false });
+  const drag = useRef({ x: 0, from: 0, on: false, moved: false, lastX: 0, lastT: 0, v: 0 });
   const [inView, setInView] = useState(false);
 
-  const goTo = (i: number) => {
-    const half = Math.floor(n / 2);
-    const d = ((((i - active) % n) + n + half) % n) - half;
-    setTurn((v) => v + d);
-  };
+  // Everything that moves lives here and is written straight to the DOM in one rAF loop.
+  const anim = useRef({ pos: 0, target: 0, mx: 0, my: 0, tx: 0, ty: 0, W: 0, Rx: 0, Ry: 0, frame: 0, reduce: false });
+
+  const kickRef = useRef<() => void>(() => {});
+  const kick = () => kickRef.current();
+
+  // Sizes: the front card's width, the ring's radius and how high the back of the ring sits.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const a = anim.current;
+    const paint = () => {
+      a.frame = 0;
+      const k = a.reduce ? 1 : 0.11;
+      if (!drag.current.on) a.pos += (a.target - a.pos) * k;
+      a.mx += (a.tx - a.mx) * 0.08;
+      a.my += (a.ty - a.my) * 0.08;
+      cards.current.forEach((card, i) => {
+        if (!card) return;
+        const th = (wrap(i - a.pos, n) * 2 * Math.PI) / n;
+        const s = Math.sin(th);
+        const c = Math.cos(th);
+        const d = (c + 1) / 2;
+        const scale = MIN_SCALE + (1 - MIN_SCALE) * d ** 2.6;
+        const lift = d ** 4;
+        const x = sign * s * a.Rx + a.mx * 16 * d;
+        const y = -(1 - c) * a.Ry + a.my * (8 + 14 * d);
+        const ry = -sign * s * 16 + a.mx * 7 * lift;
+        const rx = -a.my * 6 * lift;
+        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(1400px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        card.style.zIndex = String(Math.round(d * 100));
+        card.style.setProperty("--dim", Math.min(0.85, (1 - d) * 1.1).toFixed(3));
+      });
+      const moving = Math.abs(a.target - a.pos) > 0.0005 || Math.abs(a.tx - a.mx) > 0.002 || Math.abs(a.ty - a.my) > 0.002;
+      if (moving || drag.current.on) a.frame = requestAnimationFrame(paint);
+      else a.pos = a.target;
+    };
+    const kick = () => {
+      if (!a.frame) a.frame = requestAnimationFrame(paint);
+    };
+    kickRef.current = kick;
+    a.reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const layout = () => {
+      const W = el.clientWidth;
+      const small = W < 640;
+      const cw = small ? W * 0.8 : Math.min(W * 0.5, 660);
+      el.style.setProperty("--cw", `${cw}px`);
+      const ch = cards.current[0]?.offsetHeight ?? cw * 0.7;
+      const backH = ch * MIN_SCALE;
+      const Ry = (ch / 2 + backH / 2 + (small ? 10 : 18)) / 2;
+      const top = 2 * Ry + backH / 2 + 16;
+      el.style.setProperty("--oy", `${top}px`);
+      el.style.height = `${top + ch / 2 + 28}px`;
+      Object.assign(a, { W, Rx: W * (small ? 0.34 : 0.38), Ry });
+      kick();
+    };
+    layout();
+    const ro = new ResizeObserver(layout);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(a.frame);
+      a.frame = 0;
+    };
+  }, [n, sign]);
+
+  useEffect(() => {
+    anim.current.target = turn;
+    kickRef.current();
+  }, [turn]);
+
+  const goTo = (i: number) => setTurn((v) => v + Math.round(wrap(i - active, n)));
 
   /** Runs a state change as a view transition when the browser can, so the preview morphs. */
   const morph = useCallback((update: () => void) => {
@@ -145,45 +214,50 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return;
-    drag.current = { x: e.clientX, on: true, moved: false };
+    const a = anim.current;
+    drag.current = { x: e.clientX, from: a.pos, on: true, moved: false, lastX: e.clientX, lastT: performance.now(), v: 0 };
+    const perStep = Math.max(120, a.W * 0.3);
     const move = (ev: PointerEvent) => {
       const dx = ev.clientX - drag.current.x;
-      if (Math.abs(dx) > 6 && !drag.current.moved) {
-        drag.current.moved = true;
-        ring.current?.setAttribute("data-dragging", "");
-      }
-      if (drag.current.moved) ring.current?.style.setProperty("--drag", `${dx * DRAG_DEG_PER_PX}deg`);
+      if (Math.abs(dx) > 6) drag.current.moved = true;
+      if (!drag.current.moved) return;
+      const now = performance.now();
+      drag.current.v = (ev.clientX - drag.current.lastX) / Math.max(1, now - drag.current.lastT);
+      drag.current.lastX = ev.clientX;
+      drag.current.lastT = now;
+      a.pos = drag.current.from - (sign * dx) / perStep;
+      kick();
     };
-    const up = (ev: PointerEvent) => {
+    const up = () => {
       removeEventListener("pointermove", move);
       removeEventListener("pointerup", up);
       removeEventListener("pointercancel", up);
-      const el = ring.current;
-      if (!drag.current.moved || !el) return;
-      const deg = (ev.clientX - drag.current.x) * DRAG_DEG_PER_PX;
-      let steps = Math.round((-sign * deg) / step);
-      if (steps === 0 && Math.abs(deg) > 8) steps = deg > 0 ? -sign : sign;
-      el.removeAttribute("data-dragging");
-      el.style.setProperty("--drag", "0deg");
-      setTurn((v) => v + steps);
+      drag.current.on = false;
+      if (!drag.current.moved) return;
+      // A flick carries the ring on a little further.
+      const landing = Math.round(a.pos - (sign * drag.current.v * 180) / perStep);
+      setTurn(landing);
+      anim.current.target = landing;
+      kick();
+      setTimeout(() => (drag.current.moved = false), 0);
     };
     addEventListener("pointermove", move);
     addEventListener("pointerup", up);
     addEventListener("pointercancel", up);
   };
 
-  /** Finds the card under the pointer from its on-screen box, front card first, then its neighbours. */
-  const onStageClick = (e: React.MouseEvent) => {
-    if (drag.current.moved || e.detail === 0) return;
-    const order = [0, 1, -1, 2, -2].map((d) => (((active + d) % n) + n) % n);
-    for (const i of order) {
-      const r = cards.current[i]?.getBoundingClientRect();
-      if (r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
-        if (i === active) openAt(i);
-        else goTo(i);
-        return;
-      }
-    }
+  // The ring leans after the mouse: up moves it up, sideways turns the front card a little.
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || anim.current.reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    anim.current.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    anim.current.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+    kick();
+  };
+  const onPointerLeave = () => {
+    anim.current.tx = 0;
+    anim.current.ty = 0;
+    kick();
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -211,101 +285,87 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
       </div>
 
       <div
+        ref={stage}
         className="orbit-stage relative -mx-6 overflow-hidden select-none"
         onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerLeave={onPointerLeave}
         onKeyDown={onKeyDown}
         onDragStart={(e) => e.preventDefault()}
-        onClick={onStageClick}
-        style={{ "--n": n } as React.CSSProperties}
       >
         <div className="orbit-floor" aria-hidden />
-        <div
-          ref={ring}
-          className="orbit"
-          style={{ "--rot": `${-sign * turn * step}deg` } as React.CSSProperties}
-        >
-          {items.map((p, i) => {
-            const dist = Math.min(Math.abs(i - active), n - Math.abs(i - active));
-            const front = i === active;
-            return (
-              <button
-                key={p.slug}
+        {items.map((p, i) => {
+          const front = i === active;
+          return (
+            <button
+              key={p.slug}
+              ref={(el) => {
+                cards.current[i] = el;
+              }}
+              type="button"
+              tabIndex={front ? 0 : -1}
+              aria-label={front ? `${t.open}: ${p.title}` : p.title}
+              onClick={() => {
+                if (drag.current.moved) return;
+                if (front) openAt(i);
+                else goTo(i);
+              }}
+              className="orbit-card group"
+              data-front={front || undefined}
+            >
+              <span className="flex h-8 items-center gap-1.5 border-b border-border bg-surface-2/80 px-3" dir="ltr">
+                <span className="size-2 rounded-full bg-[#ff5f57]" />
+                <span className="size-2 rounded-full bg-[#febc2e]" />
+                <span className="size-2 rounded-full bg-[#28c840]" />
+                <span className="ms-2 truncate font-mono text-[10px] text-muted">{p.slug}.app</span>
+              </span>
+              <div
                 ref={(el) => {
-                  cards.current[i] = el;
+                  media.current[i] = el;
                 }}
-                type="button"
-                tabIndex={front ? 0 : -1}
-                aria-label={front ? `${t.open}: ${p.title}` : p.title}
-                aria-hidden={dist > 2 || undefined}
-                onClick={(e) => {
-                  // Pointer clicks are routed by the stage (3D hit testing is unreliable); this handles the keyboard.
-                  if (e.detail !== 0) return;
-                  if (front) openAt(i);
-                  else goTo(i);
-                }}
-                className="orbit-card group"
-                data-front={front || undefined}
-                style={
-                  {
-                    "--i": sign * i,
-                    opacity: fade[Math.min(dist, fade.length - 1)],
-                    pointerEvents: dist > 2 ? "none" : undefined,
-                  } as React.CSSProperties
-                }
+                className={`relative aspect-video overflow-hidden bg-gradient-to-br ${p.cover}`}
               >
-                <span className="flex h-8 items-center gap-1.5 border-b border-border bg-surface-2/80 px-3" dir="ltr">
-                  <span className="size-2 rounded-full bg-[#ff5f57]" />
-                  <span className="size-2 rounded-full bg-[#febc2e]" />
-                  <span className="size-2 rounded-full bg-[#28c840]" />
-                  <span className="ms-2 truncate font-mono text-[10px] text-muted">{p.slug}.app</span>
-                </span>
-                <div
-                  ref={(el) => {
-                    media.current[i] = el;
-                  }}
-                  className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${p.cover}`}
-                >
-                  {p.image && (
-                    <Image
-                      quality={75}
-                      src={p.image}
-                      alt=""
-                      fill
-                      draggable={false}
-                      sizes="(min-width: 640px) 420px, 70vw"
-                      className="object-cover object-top"
-                    />
-                  )}
-                  {p.video && (
-                    <video
-                      src={p.video}
-                      muted
-                      loop
-                      playsInline
-                      preload="none"
-                      aria-hidden
-                      tabIndex={-1}
-                      className="absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-700 data-[playing]:opacity-100"
-                    />
-                  )}
-                </div>
-                <span className="flex items-center justify-between gap-3 px-4 py-3 text-start">
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold sm:text-base">{p.title}</span>
-                    <span className="mt-0.5 flex gap-2 font-mono text-[10px] text-accent" dir="ltr">
-                      {p.kinds.map((k) => (
-                        <span key={k}>--{k}</span>
-                      ))}
-                    </span>
-                  </span>
-                  <span className="orbit-open grid size-8 shrink-0 place-items-center rounded-full border border-accent/40 text-accent" aria-hidden>
-                    <span className="text-lg leading-none">+</span>
+                {p.image && (
+                  <Image
+                    quality={75}
+                    src={p.image}
+                    alt=""
+                    fill
+                    draggable={false}
+                    sizes="(min-width: 1024px) 720px, 80vw"
+                    className="object-contain"
+                  />
+                )}
+                {p.video && (
+                  <video
+                    src={p.video}
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    aria-hidden
+                    tabIndex={-1}
+                    className="absolute inset-0 size-full object-contain opacity-0 transition-opacity duration-700 data-[playing]:opacity-100"
+                  />
+                )}
+              </div>
+              <span className="flex items-center justify-between gap-3 px-4 py-3 text-start">
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-semibold sm:text-base">{p.title}</span>
+                  <span className="mt-0.5 flex gap-2 font-mono text-[10px] text-accent" dir="ltr">
+                    {p.kinds.map((k) => (
+                      <span key={k}>--{k}</span>
+                    ))}
                   </span>
                 </span>
-              </button>
-            );
-          })}
-        </div>
+                <span className="orbit-open grid size-8 shrink-0 place-items-center rounded-full border border-accent/40 text-accent" aria-hidden>
+                  <span className="text-lg leading-none">+</span>
+                </span>
+              </span>
+              <span className="orbit-dim" aria-hidden />
+            </button>
+          );
+        })}
       </div>
 
       <div className="mt-6 flex items-center justify-center gap-4">
@@ -357,9 +417,9 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
                 </button>
               </div>
 
-              <div className={`relative aspect-[16/10] max-h-[62vh] w-full overflow-hidden bg-gradient-to-br sm:aspect-[16/9] ${shown.cover}`} style={{ viewTransitionName: "work-media" }}>
+              <div className={`relative aspect-video w-full overflow-hidden bg-gradient-to-br ${shown.cover}`} style={{ viewTransitionName: "work-media" }}>
                 {shown.image && (
-                  <Image quality={90} src={shown.image} alt={shown.title} fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover object-top" />
+                  <Image quality={90} src={shown.image} alt={shown.title} fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-contain" />
                 )}
                 {shown.video && (
                   <video
@@ -370,7 +430,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
                     autoPlay
                     aria-hidden
                     tabIndex={-1}
-                    className="absolute inset-0 size-full object-cover object-top"
+                    className="absolute inset-0 size-full object-contain"
                   />
                 )}
               </div>

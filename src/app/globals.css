@@ -374,9 +374,9 @@ body {
 @media (min-width: 640px) { .cofounder { font-size: 1.15rem; } }
 @media (prefers-reduced-motion: reduce) { .cofounder { animation: none; } }
 
-/* ---------- if (you work with us) { ... } scroll scene ----------
-   IfScene.tsx sets --a (giant if flies into the code), --b (condition types in), --l0..2 (body
-   lines), --d (else branch), --s (strike), --cta. All 0 → 1. */
+/* ---------- "if you work with us" scroll scene ----------
+   IfScene.tsx sets --a (giant if flies into the sentence), --b (the rest types in), --l0..2 (the
+   three points), --d (the other option), --s (its strike), --cta. All 0 → 1. */
 .if-scene {
   height: 420vh;
   --a: 0; --b: 0; --l0: 0; --l1: 0; --l2: 0; --d: 0; --s: 0; --cta: 0;
@@ -393,17 +393,19 @@ body {
 .if-big-parens { opacity: calc(1 - var(--a) * 2.5); display: inline-block; translate: calc(var(--a) * 1.2em) 0; }
 .if-scroll { opacity: calc(1 - var(--a) * 4); }
 .if-kw { opacity: clamp(0, (var(--a) - 0.97) * 40, 1); }
-.if-paren, .if-brace { opacity: clamp(0, (var(--a) - 0.6) * 2.5, 1); }
-.if-brace { opacity: calc(clamp(0, (var(--a) - 0.6) * 2.5, 1) * (0.3 + 0.7 * var(--b))); }
+.if-big-ar { opacity: clamp(0, (var(--a) - 0.5) * 3, 1); }
+.if-big-en { opacity: calc(1 - clamp(0, (var(--a) - 0.45) * 3, 1)); }
 .if-cond-wrap { width: calc(var(--b) * var(--cw)); }
-.if-cond { padding-inline: .15em; }
+.if-cond { padding-inline-end: .1em; }
 .if-caret {
   display: inline-block; width: 2px; height: 1.05em; margin-inline: 1px; vertical-align: -0.15em;
   background: var(--accent);
-  opacity: calc(clamp(0, (var(--a) - 0.97) * 40, 1) * (1 - var(--l0)));
+  /* blink animates opacity, so the caret is hidden by scaling it away once the points start. */
+  opacity: clamp(0, (var(--a) - 0.97) * 40, 1);
+  scale: calc(1 - var(--l0)) 1;
   animation: blink 1s steps(1) infinite;
 }
-.if-line { opacity: var(--l); translate: calc((1 - var(--l)) * 1.5rem) 0; }
+.if-line { opacity: var(--l); translate: 0 calc((1 - var(--l)) * 1.25rem); filter: blur(calc((1 - var(--l)) * 5px)); }
 .if-else { opacity: var(--d); translate: 0 calc((1 - var(--d)) * 1rem); }
 .if-strike::after {
   content: ""; position: absolute; inset-inline-start: 0; top: 52%; height: 2px; border-radius: 2px;
@@ -417,66 +419,53 @@ body {
 .if-static .if-big, .if-static .if-scroll { display: none; }
 .if-static .if-cond-wrap { width: auto; }
 
-/* ---------- Project ring (ProjectRing.tsx) ---------- */
+/* ---------- Project ring (ProjectRing.tsx) ----------
+   The component sets --cw (front card width), --oy (where the front card's centre sits) and each
+   card's transform, z-index and --dim every frame. */
 .orbit-stage {
-  --w: min(70vw, 400px);
-  --h: calc(var(--w) * 0.625 + 6rem);
-  --r: calc(var(--w) / 2 / tan(calc(180deg / var(--n))) + 2.5rem);
-  height: calc(var(--h) + 5rem);
-  perspective: 1700px;
-  perspective-origin: 50% 35%;
+  --cw: 640px; --oy: 360px;
+  height: 640px;
   touch-action: pan-y;
   cursor: grab;
 }
 .orbit-stage:active { cursor: grabbing; }
-.orbit {
-  --drag: 0deg;
-  position: absolute;
-  inset-inline-start: 50%;
-  top: 2rem;
-  width: var(--w);
-  height: var(--h);
-  margin-inline-start: calc(var(--w) / -2);
-  transform-style: preserve-3d;
-  pointer-events: none;
-  transform: translateZ(calc(-1 * var(--r))) rotateX(-5deg) rotateY(calc(var(--rot) + var(--drag)));
-  transition: transform 950ms cubic-bezier(.2, .8, .2, 1);
-}
-.orbit[data-dragging] { transition: none; }
 .orbit-card {
   position: absolute;
-  inset: 0 0 auto;
+  left: 50%;
+  top: var(--oy);
+  width: var(--cw);
   display: block;
   overflow: hidden;
   border-radius: 1rem;
   border: 1px solid var(--border);
   background: var(--surface);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  pointer-events: auto;
-  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));
-  transition: opacity 700ms ease, border-color 400ms ease, box-shadow 400ms ease;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  transition: border-color 400ms ease, box-shadow 400ms ease;
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
 }
 .orbit-card[data-front] {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 45%, transparent), 0 30px 60px -30px rgba(0, 0, 0, .6);
+  box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--accent) 40%, transparent), 0 30px 60px -30px rgba(0, 0, 0, .6);
 }
+.orbit-dim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: var(--background);
+  opacity: var(--dim, 0);
+}
+.orbit-card:not([data-front]):hover .orbit-dim { opacity: calc(var(--dim, 0) * .6); }
 .orbit-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .orbit-open { opacity: 0; scale: .6; transition: opacity 400ms ease, scale 400ms ease; }
 .orbit-card[data-front] .orbit-open { opacity: 1; scale: 1; }
 .orbit-card[data-front]:hover .orbit-open { background: var(--accent); color: #000; }
 .orbit-floor {
   position: absolute;
-  inset-inline: 10%;
+  inset-inline: 15%;
   bottom: 0;
-  height: 6rem;
-  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+  height: 5rem;
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--accent) 20%, transparent), transparent);
   filter: blur(18px);
   pointer-events: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .orbit { transition-duration: 1ms; }
 }
 
 /* Opening a project: the preview morphs out of the ring, the page behind fades. */
@@ -508,5 +497,27 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .code-kw, .code-rest, .code-close { animation: none; }
 }
-/* Arabic condition types from the right: keep its first words in view while the box widens. */
-[dir="rtl"] .if-cond-wrap { display: inline-flex; justify-content: flex-end; vertical-align: bottom; }
+/* Arabic types from the right: keep its first words in view while the box widens. */
+[dir="rtl"] .if-cond-wrap { display: inline-flex; justify-content: flex-start; vertical-align: bottom; }
+
+/* ---------- Section intros (CodeIntro.tsx): giant word() drops into the code line ----------
+   --a: the word flies into place, --t: the title rises in. Both 0 → 1. */
+.ci { height: 195svh; --a: 0; --t: 0; --dx: 0px; --dy: 0px; --k: .1; }
+.ci-anchor { top: calc(100% - 100svh); height: 1px; }
+.ci-stage { height: 100svh; padding-bottom: max(1rem, 6svh); }
+.ci-big { font-size: min(22rem, calc(150vw / var(--len))); line-height: 1; letter-spacing: -0.05em; }
+.ci-big-word {
+  translate: calc(var(--a) * var(--dx)) calc(var(--a) * var(--dy));
+  scale: calc(1 + (var(--k) - 1) * var(--a));
+  opacity: calc(1 - clamp(0, (var(--a) - 0.97) * 40, 1));
+  text-shadow: 0 0 90px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.ci-big-parens { opacity: calc(1 - var(--a) * 2.5); translate: calc(var(--a) * 1em) 0; }
+.ci-ghost { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 40%, transparent); opacity: calc(var(--a) * .35); translate: 0 calc(-12svh * var(--a)); }
+.ci-word { opacity: clamp(0, (var(--a) - 0.97) * 40, 1); }
+.ci-fade { opacity: clamp(0, (var(--a) - 0.75) * 4, 1); }
+.ci-title { opacity: var(--t); translate: 0 calc((1 - var(--t)) * 2.5rem); filter: blur(calc((1 - var(--t)) * 6px)); }
+.ci-static { height: auto; --a: 1; --t: 1; }
+.ci-static .ci-stage { position: relative; height: auto; padding-top: 6rem; }
+.ci-static .ci-big { display: none; }
+.ci-static .ci-anchor { top: 0; }

@@ -13,12 +13,12 @@ const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 const ease = (t: number) => 1 - (1 - t) ** 3;
 
 /**
- * The closing pitch, written as an if statement that builds itself as you scroll.
- * A giant `if()` fills the screen, shrinks into the first line of the code, the condition types
- * itself in, then the body lines and the else branch follow. Scroll position drives CSS variables;
+ * The closing pitch as a sentence that builds itself as you scroll, in plain words anyone can read.
+ * A giant `if()` fills the screen, then shrinks into the first word of "if you work with us", the
+ * rest of the sentence types itself in, then what you get, and the struck-out other option. Scroll position drives CSS variables;
  * nothing re-renders while scrolling.
  */
-export function IfScene({ dict }: { dict: Dict }) {
+export function IfScene({ dict, rtl }: { dict: Dict; rtl: boolean }) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export function IfScene({ dict }: { dict: Dict }) {
       const b = offset(target);
       el.style.setProperty("--dx", `${b.x - a.x}px`);
       el.style.setProperty("--dy", `${b.y - a.y}px`);
-      el.style.setProperty("--k", `${b.w / a.w}`);
+      el.style.setProperty("--k", `${parseFloat(getComputedStyle(target).fontSize) / parseFloat(getComputedStyle(big).fontSize)}`);
       el.style.setProperty("--cw", `${cond.scrollWidth}px`);
     };
 
@@ -93,10 +93,11 @@ export function IfScene({ dict }: { dict: Dict }) {
       <div data-stage className="if-stage sticky top-0 flex h-svh items-center overflow-hidden">
         <div className="glow absolute start-1/2 top-1/2 -z-10 size-[40rem] -translate-1/2 rtl:translate-x-1/2" aria-hidden />
 
-        {/* The giant if() that opens the scene, flown into the code by --a. */}
+        {/* The giant if() that opens the scene, flown into the sentence by --a. In Arabic it turns into لو as it lands. */}
         <p className="if-big pointer-events-none absolute inset-0 flex items-center justify-center font-mono font-bold" dir="ltr" aria-hidden>
-          <span data-big-if className="if-big-word inline-block text-accent">
-            if
+          <span data-big-if className="if-big-word relative inline-block text-accent">
+            <span className={rtl ? "if-big-en" : undefined}>if</span>
+            {rtl && <span className="if-big-ar absolute inset-0 flex items-center justify-center font-sans">{dict.word}</span>}
           </span>
           <span className="if-big-parens text-muted/40">()</span>
         </p>
@@ -105,48 +106,34 @@ export function IfScene({ dict }: { dict: Dict }) {
         </p>
 
         <div className="mx-auto w-full max-w-4xl px-6">
-          <h2 className="sr-only">
-            {dict.label}: {dict.lines.map((l) => l.comment).join(", ")}
-          </h2>
-          <div className="if-code font-mono text-base leading-[2.1] sm:text-2xl" dir="ltr" aria-hidden>
-            <div className="whitespace-nowrap">
-              <span data-if className="if-kw inline-block font-bold text-accent">
-                if
-              </span>{" "}
-              <span className="if-paren text-muted">(</span>
-              <span className="if-cond-wrap inline-block overflow-hidden align-bottom" dir="auto">
-                <span data-cond className="if-cond inline-block font-sans font-semibold text-foreground" dir="auto">
-                  {dict.cond}
-                </span>
+          <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
+            <span data-if className={`if-kw inline-block text-accent ${rtl ? "" : "font-mono"}`}>
+              {dict.word}
+            </span>{" "}
+            <span className="if-cond-wrap inline-block overflow-hidden whitespace-nowrap align-bottom">
+              <span data-cond className="if-cond inline-block">
+                {dict.cond}
               </span>
-              <span className="if-caret" />
-              <span className="if-paren text-muted">) </span>
-              <span className="if-brace text-muted">{"{"}</span>
-            </div>
+            </span>
+            <span className="if-caret" aria-hidden />
+          </h2>
 
-            {dict.lines.map((l, i) => (
-              <div key={l.code} className="if-line ps-6 sm:ps-10" style={{ "--l": `var(--l${i})` } as React.CSSProperties}>
-                <span className="text-accent-2">{l.code}</span>{" "}
-                <span className="if-comment block text-left text-sm leading-6 text-muted sm:inline sm:text-lg" dir="auto">
-                  {"// "}
-                  {l.comment}
+          <ul className="mt-10 space-y-5 sm:mt-12">
+            {dict.points.map((point, i) => (
+              <li key={point} className="if-line flex items-start gap-4 text-lg leading-snug sm:text-2xl" style={{ "--l": `var(--l${i})` } as React.CSSProperties}>
+                <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-accent/40 bg-accent/10 text-accent sm:mt-1 sm:size-8" aria-hidden>
+                  <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3.5 8.5l3 3 6-7" />
+                  </svg>
                 </span>
-              </div>
+                <span>{point}</span>
+              </li>
             ))}
+          </ul>
 
-            <div className="if-else">
-              <span className="text-muted">{"}"} </span>
-              <span className="font-bold text-accent">else</span> <span className="text-muted">{"{"}</span>
-              <div className="ps-6 sm:ps-10">
-                <span className="if-strike relative text-muted">{dict.elseCode}</span>{" "}
-                <span className="block text-left text-sm leading-6 text-muted/70 sm:inline sm:text-lg" dir="auto">
-                  {"// "}
-                  {dict.elseComment}
-                </span>
-              </div>
-              <span className="text-muted">{"}"}</span>
-            </div>
-          </div>
+          <p className="if-else mt-8 text-lg text-muted sm:text-2xl">
+            {dict.elseLead} <span className="if-strike relative">{dict.elseRest}</span>
+          </p>
 
           <div className="if-cta mt-10 flex flex-wrap gap-3">
             <a

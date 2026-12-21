@@ -146,27 +146,17 @@
     "updated": "last updated"
   },
   "cta": {
-    "line1": "Got an idea?",
-    "line2": "Let's build it.",
     "button": "Start a project",
     "whatsapp": "WhatsApp",
+    "word": "if",
     "cond": "you work with us",
-    "lines": [
-      {
-        "code": "build(yourSystem);",
-        "comment": "made around how your business actually runs"
-      },
-      {
-        "code": "ship(partByPart);",
-        "comment": "you try every part as soon as it is ready"
-      },
-      {
-        "code": "support.afterLaunch();",
-        "comment": "and we stay with you once it is live"
-      }
+    "points": [
+      "Your system is built around how your business actually runs.",
+      "You try every part as soon as it's ready, not only at the end.",
+      "And we stay with you after launch."
     ],
-    "elseCode": "keepDoingItByHand();",
-    "elseComment": "the other option",
+    "elseLead": "If not,",
+    "elseRest": "you keep doing it all by hand.",
     "scroll": "keep scrolling",
     "label": "If you work with us"
   }
