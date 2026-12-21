@@ -38,12 +38,11 @@ export type RingText = {
   of: string;
 };
 
-const MIN_SCALE = 0.4;
 const wrap = (v: number, n: number) => ((((v + n / 2) % n) + n) % n) - n / 2;
 
 /**
- * The projects as a ring you look at from slightly above: the one in front is big and plays its
- * clip, the rest sit around it, smaller and dimmer, with the back of the ring showing above it.
+ * The projects as a looping row on one level: the one in front is big and plays its clip, the
+ * rest step out to each side, smaller, turned in and dimmer.
  * Spin it with the arrows, a drag or swipe, or the arrow keys; the ring leans after the mouse.
  * Tapping the card in front grows its preview into the middle of the screen (a view transition
  * where supported), with what the project does underneath and the tools beside it.
@@ -65,7 +64,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
   const [inView, setInView] = useState(false);
 
   // Everything that moves lives here and is written straight to the DOM in one rAF loop.
-  const anim = useRef({ pos: 0, target: 0, mx: 0, my: 0, tx: 0, ty: 0, W: 0, Rx: 0, Ry: 0, frame: 0, reduce: false });
+  const anim = useRef({ pos: 0, target: 0, mx: 0, my: 0, tx: 0, ty: 0, W: 0, gap1: 0, gap2: 0, frame: 0, reduce: false });
 
   const kickRef = useRef<() => void>(() => {});
   const kick = () => kickRef.current();
@@ -81,21 +80,26 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
       if (!drag.current.on) a.pos += (a.target - a.pos) * k;
       a.mx += (a.tx - a.mx) * 0.08;
       a.my += (a.ty - a.my) * 0.08;
+      // One row, one level: the front card in the middle, the others step out to each side,
+      // smaller, turned in and dimmer, and the row loops round like a ring.
       cards.current.forEach((card, i) => {
         if (!card) return;
-        const th = (wrap(i - a.pos, n) * 2 * Math.PI) / n;
-        const s = Math.sin(th);
-        const c = Math.cos(th);
-        const d = (c + 1) / 2;
-        const scale = MIN_SCALE + (1 - MIN_SCALE) * d ** 2.6;
-        const lift = d ** 4;
-        const x = sign * s * a.Rx + a.mx * 16 * d;
-        const y = -(1 - c) * a.Ry + a.my * (8 + 14 * d);
-        const ry = -sign * s * 16 + a.mx * 7 * lift;
+        const rel = wrap(i - a.pos, n);
+        const r = Math.abs(rel);
+        const dir = Math.sign(rel);
+        const near = Math.min(r, 1);
+        const far = Math.max(0, r - 1);
+        const x = sign * dir * (near * a.gap1 + far * a.gap2) + a.mx * 14 * (1 - Math.min(r, 1));
+        const y = a.my * (10 + 10 * (1 - Math.min(r, 1)));
+        const scale = 1 - 0.16 * Math.min(r, 1) - 0.08 * Math.min(far, 2.5);
+        const lift = (1 - Math.min(r, 1)) ** 2;
+        const ry = -sign * Math.max(-1, Math.min(1, rel)) * 28 + a.mx * 7 * lift;
         const rx = -a.my * 6 * lift;
         card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(1400px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-        card.style.zIndex = String(Math.round(d * 100));
-        card.style.setProperty("--dim", Math.min(0.85, (1 - d) * 1.1).toFixed(3));
+        card.style.zIndex = String(Math.round(100 - r * 10));
+        card.style.opacity = String(Math.max(0, Math.min(1, n / 2 - r)).toFixed(3));
+        card.style.visibility = r > n / 2 - 0.02 ? "hidden" : "";
+        card.style.setProperty("--dim", Math.min(0.7, r * 0.24).toFixed(3));
       });
       const moving = Math.abs(a.target - a.pos) > 0.0005 || Math.abs(a.tx - a.mx) > 0.002 || Math.abs(a.ty - a.my) > 0.002;
       if (moving || drag.current.on) a.frame = requestAnimationFrame(paint);
@@ -109,15 +113,12 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
     const layout = () => {
       const W = el.clientWidth;
       const small = W < 640;
-      const cw = small ? W * 0.8 : Math.min(W * 0.5, 660);
+      const cw = small ? W * 0.74 : Math.min(W * 0.46, 600);
       el.style.setProperty("--cw", `${cw}px`);
       const ch = cards.current[0]?.offsetHeight ?? cw * 0.7;
-      const backH = ch * MIN_SCALE;
-      const Ry = (ch / 2 + backH / 2 + (small ? 10 : 18)) / 2;
-      const top = 2 * Ry + backH / 2 + 16;
-      el.style.setProperty("--oy", `${top}px`);
-      el.style.height = `${top + ch / 2 + 28}px`;
-      Object.assign(a, { W, Rx: W * (small ? 0.34 : 0.38), Ry });
+      el.style.setProperty("--oy", `${ch / 2 + 36}px`);
+      el.style.height = `${ch + 72}px`;
+      Object.assign(a, { W, gap1: cw * (small ? 0.7 : 0.62), gap2: cw * (small ? 0.22 : 0.3) });
       kick();
     };
     layout();

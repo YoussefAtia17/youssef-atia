@@ -423,7 +423,8 @@ body {
    The component sets --cw (front card width), --oy (where the front card's centre sits) and each
    card's transform, z-index and --dim every frame. */
 .orbit-stage {
-  --cw: 640px; --oy: 360px;
+  --cw: 600px; --oy: 260px;
+  isolation: isolate; /* keeps the cards' z-index below the opened project */
   height: 640px;
   touch-action: pan-y;
   cursor: grab;
