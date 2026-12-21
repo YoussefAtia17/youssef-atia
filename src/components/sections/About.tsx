@@ -27,20 +27,34 @@ export function About({ locale, dict }: { locale: Locale; dict: Dictionary["abou
     <Section id="about" index="01" title={dict.title} code={{ pre: "function ", word: "aboutMe", rest: "() {" }}>
       <div className="grid gap-10 lg:grid-cols-[19rem_1fr] lg:gap-14">
         {/* Portrait with a soft accent glow, pinned while the text scrolls past. */}
-        <figure className="relative mx-auto w-full max-w-sm lg:sticky lg:top-24 lg:self-start">
-          <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-accent/25 via-transparent to-accent-2/25 blur-2xl" aria-hidden />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-surface-2 lg:aspect-[3/4.4]">
-            <Image
-              src="/youssef.jpg"
-              alt={dict.photoAlt}
-              fill
-              quality={90}
-              sizes="(min-width: 1024px) 19rem, 24rem"
-              className="object-cover object-[50%_30%]"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/70 to-transparent" aria-hidden />
-            <figcaption className="absolute bottom-4 start-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur" dir="ltr">
-              <span className="size-1.5 animate-pulse rounded-full bg-accent" /> youssef_atia
+        <figure className="group relative mx-auto w-full max-w-sm lg:sticky lg:top-24 lg:self-start">
+          <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
+            <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5" dir="ltr">
+              <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+              <span className="size-2.5 rounded-full bg-[#febc2e]" />
+              <span className="size-2.5 rounded-full bg-[#28c840]" />
+              <span className="ms-2 truncate font-mono text-[11px] text-muted">~/about/youssef.jpg</span>
+            </div>
+            <div className="relative m-2 aspect-[4/5] overflow-hidden rounded-xl bg-surface-2 lg:aspect-[3/4]">
+              <Image
+                src="/youssef.jpg"
+                alt={dict.photoAlt}
+                fill
+                quality={90}
+                sizes="(min-width: 1024px) 19rem, 24rem"
+                className="object-cover object-[50%_30%] grayscale transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+              />
+              {/* Viewfinder corners */}
+              <span className="photo-corners pointer-events-none absolute inset-3" aria-hidden />
+              <span className="pointer-events-none absolute top-4 end-4 inline-flex items-center gap-1.5 font-mono text-[10px] text-white/80" dir="ltr" aria-hidden>
+                <span className="size-1.5 animate-pulse rounded-full bg-[#ff5f57]" /> REC
+              </span>
+            </div>
+            <figcaption className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 font-mono text-[11px] text-muted" dir="ltr">
+              <span className="inline-flex items-center gap-1.5 text-foreground">
+                <span className="size-1.5 rounded-full bg-accent" /> youssef_atia
+              </span>
+              <span>Cairo, EG</span>
             </figcaption>
           </div>
         </figure>

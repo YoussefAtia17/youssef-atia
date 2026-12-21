@@ -6,9 +6,11 @@ import { useEffect, useState } from "react";
 let played = false;
 
 /**
- * The opening: a YA monogram draws itself line by line, the name settles in under it, then the
- * whole screen lifts away to show the site. Pure CSS, so it starts before the page hydrates;
- * a click skips it, and it is off for people who ask for reduced motion.
+ * The opening: the name rises letter by letter out of a mask while a counter runs to 100,
+ * then the letters leave upward and the screen lifts like a curtain to show the site.
+ * Pure CSS, so it starts before the page hydrates; a click skips it, and it is off for
+ * people who ask for reduced motion. Arabic is split by word, since splitting letters
+ * would break how Arabic joins.
  */
 export function Intro({ name }: { name: string }) {
   const [show, setShow] = useState(() => !played);
@@ -18,6 +20,10 @@ export function Intro({ name }: { name: string }) {
   }, []);
 
   if (!show) return null;
+  const arabic = /[\u0600-\u06FF]/.test(name);
+  const words = name.split(" ");
+  let i = 0;
+
   return (
     <div
       className="intro"
@@ -27,16 +33,31 @@ export function Intro({ name }: { name: string }) {
         if (e.animationName === "intro-out") setShow(false);
       }}
     >
-      <div className="intro-inner">
-        <svg className="intro-mark" viewBox="0 0 240 140" fill="none" strokeWidth={7} strokeLinecap="square" strokeLinejoin="miter">
-          <path pathLength={1} style={{ "--d": ".15s" } as React.CSSProperties} className="stroke-accent" d="M30 20 L70 72" />
-          <path pathLength={1} style={{ "--d": ".3s" } as React.CSSProperties} className="stroke-accent" d="M110 20 L70 72" />
-          <path pathLength={1} style={{ "--d": ".65s" } as React.CSSProperties} className="stroke-accent" d="M70 72 L70 120" />
-          <path pathLength={1} style={{ "--d": ".5s" } as React.CSSProperties} className="stroke-foreground" d="M130 120 L170 20 L210 120" />
-          <path pathLength={1} style={{ "--d": "1s" } as React.CSSProperties} className="stroke-accent-2" d="M148 78 L192 78" />
-        </svg>
-        <span className="intro-line" />
-        <p className="intro-name">{name}</p>
+      <div className="intro-row" dir="ltr">
+        <span>~/youssef-atia</span>
+        <span>Software Engineer · Cairo</span>
+      </div>
+
+      <p className="intro-word">
+        {words.map((w, wi) => (
+          <span key={wi}>
+            {(arabic ? [w] : [...w]).map((ch, ci) => (
+              <span
+                key={ci}
+                className={`intro-ch${wi > 0 ? " dim" : ""}`}
+                style={{ "--i": i++ } as React.CSSProperties}
+              >
+                {ch}
+              </span>
+            ))}
+          </span>
+        ))}
+      </p>
+
+      <div className="intro-foot" dir="ltr">
+        <span className="font-mono text-[11px] uppercase tracking-[.08em] text-muted">Loading</span>
+        <span className="intro-bar" />
+        <span className="intro-count" />
       </div>
     </div>
   );
