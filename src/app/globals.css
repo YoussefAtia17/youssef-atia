@@ -39,13 +39,15 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
-  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Apple's own system font (SF Pro / SF Arabic / SF Mono) on Mac and iPhone; Inter, Plex Arabic
+     and JetBrains Mono, which sit closest to it, everywhere else. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), var(--font-arabic), "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, var(--font-mono-jb), Menlo, monospace;
 }
 
-/* Arabic pages: Arabic font first, Latin words still fall back to Inter */
+/* Arabic pages: SF Arabic on Apple devices, Plex Arabic elsewhere */
 [dir="rtl"] {
-  --font-sans: var(--font-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Arabic", var(--font-arabic), var(--font-inter), "Segoe UI", sans-serif;
 }
 
 html {
@@ -56,6 +58,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
@@ -269,8 +274,8 @@ body {
 }
 .hn-line + .hn-line { --dir: -1; margin-inline-start: auto; }
 [dir="rtl"] .hn-line {
-  --fill: 38%;
-  letter-spacing: 0; line-height: 1.05; font-weight: 700;
+  --fill: 62%;
+  letter-spacing: 0; line-height: 1; font-weight: 800; padding-block: .06em;
   font-size: clamp(4.4rem, min(15vw, 23svh), 14rem);
   background-size: auto, 640px 320px, auto;
   background-image:
@@ -279,8 +284,19 @@ body {
     linear-gradient(color-mix(in srgb, var(--foreground) var(--fill), transparent), color-mix(in srgb, var(--foreground) var(--fill), transparent));
 }
 @media (max-width: 640px) {
-  .hn-line, [dir="rtl"] .hn-line { --fill: 45%; background-size: auto, 480px 240px, auto; }
+  .hn-line { --fill: 45%; background-size: auto, 480px 240px, auto; }
+  [dir="rtl"] .hn-line { --fill: 70%; background-size: auto, 480px 240px, auto; }
 }
+/* Arabic: the block is as wide as the name, so عطية sits right under يوسف, lined up with its left end */
+[dir="rtl"] .hn { width: fit-content; }
+[dir="rtl"] .hn-line + .hn-line { margin-top: -0.12em; margin-inline-end: -2.4em; }
+/* يوسف steps in from the right edge; the block widens with it, so عطية moves left by the same step */
+[dir="rtl"] .hn-line:first-child { margin-inline-start: .6em; }
+@media (max-width: 640px) {
+  [dir="rtl"] .hn-line:first-child { margin-inline-start: 0; }
+  [dir="rtl"] .hn-line + .hn-line { margin-inline-end: -1.8em; }
+}
+.hn[data-off] .hn-line { animation-play-state: paused; }
 @keyframes hn-code { to { --cy: -480px; } }
 .hn-cursor {
   display: inline-block; width: 0.06em; height: 0.66em; margin-inline-start: 0.08em;
@@ -564,7 +580,10 @@ body {
 }
 .group:hover .photo-corners { inset: 0.5rem; }
 
-/* ---------- Opening intro: name rises letter by letter, counter to 100, curtain lifts ---------- */
+/* ---------- Opening intro: YA, then the letters unfold into the name, then the curtain lifts ----------
+   Timeline (s): .15 Y and A rise · .95 the rest of each word unfolds between them · 2.3 everything
+   leaves upward · 2.55 the screen lifts. Only transform, opacity and clip-path move, apart from the
+   unfold itself (a small grid column), so it stays smooth. */
 @property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
 .intro {
   position: fixed; inset: 0; z-index: 300;
@@ -573,26 +592,47 @@ body {
   background: var(--background); color: var(--foreground);
   cursor: pointer;
   clip-path: inset(0 0 0 0);
-  animation: intro-out 900ms cubic-bezier(.76, 0, .24, 1) 2.35s forwards;
+  animation: intro-out 1s cubic-bezier(.76, 0, .24, 1) 2.55s forwards;
 }
-.intro-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: intro-in 600ms ease .1s forwards, intro-gone 400ms ease 2.1s forwards; }
-.intro-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .22em; font-weight: 800; font-size: clamp(3rem, 13vw, 12rem); line-height: .9; letter-spacing: -.02em; text-transform: uppercase; }
-[dir="rtl"] .intro-word { font-weight: 700; letter-spacing: 0; line-height: 1.2; text-transform: none; }
-.intro-word > span { display: inline-flex; overflow: hidden; padding-block: .04em; }
-.intro-ch { display: inline-block; translate: 0 110%; animation: intro-rise 900ms cubic-bezier(.2, .9, .1, 1) calc(.15s + var(--i) * 55ms) forwards, intro-leave 500ms cubic-bezier(.7, 0, .84, 0) calc(1.95s + var(--i) * 25ms) forwards; }
-.intro-ch.dim { color: color-mix(in srgb, var(--foreground) 32%, var(--background)); }
-.intro-foot { display: flex; align-items: end; gap: 1.5rem; opacity: 0; animation: intro-in 600ms ease .2s forwards, intro-gone 400ms ease 2.1s forwards; }
+.intro-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: intro-in .6s ease .1s forwards, intro-gone .4s ease 2.3s forwards; }
+.intro-stage { display: grid; place-items: center; }
+.intro-stage > * { grid-area: 1 / 1; }
+.intro-word {
+  display: flex; align-items: baseline; justify-content: center; white-space: nowrap;
+  font-weight: 800; font-size: clamp(2.6rem, 10.5vw, 10rem); line-height: 1; letter-spacing: -.03em; text-transform: uppercase;
+  scale: 2.1; animation: intro-zoom 1s cubic-bezier(.7, 0, .2, 1) .9s forwards;
+}
+.intro-word.ya-only { scale: 1.6; animation: none; }
+.intro-w { display: inline-flex; overflow: hidden; padding-block: .08em; }
+.intro-w + .intro-w { margin-inline-start: 0; animation: intro-gap .9s cubic-bezier(.7, 0, .2, 1) .95s forwards; }
+.intro-rest { display: inline-grid; grid-template-columns: 0fr; animation: intro-unfold .9s cubic-bezier(.7, 0, .2, 1) .95s forwards; }
+.intro-rest > span { display: inline-flex; min-width: 0; overflow: hidden; }
+.intro-ch { display: inline-block; will-change: transform; translate: 0 110%; animation: intro-rise .8s cubic-bezier(.2, .9, .1, 1) var(--t) forwards, intro-leave .5s cubic-bezier(.7, 0, .84, 0) calc(2.3s + var(--i) * 18ms) forwards; }
+.intro-w:nth-child(2) .intro-ch { color: color-mix(in srgb, var(--foreground) 34%, var(--background)); }
+/* Arabic: YA (Latin) first, then it leaves and the Arabic name rises in its place */
+.intro-ar { font-weight: 800; font-size: clamp(3rem, 11vw, 9rem); line-height: 1.25; display: flex; gap: .25em; }
+.intro-ar > span { display: inline-flex; overflow: hidden; padding-block: .05em; }
+.intro-ar > span:last-child .intro-ch { color: color-mix(in srgb, var(--foreground) 34%, var(--background)); }
+.ya-only .intro-w + .intro-w { animation: none; }
+.intro-word.ya-only .intro-ch { animation: intro-rise .8s cubic-bezier(.2, .9, .1, 1) var(--t) forwards, intro-leave .5s cubic-bezier(.7, 0, .84, 0) calc(.9s + var(--i) * 40ms) forwards; }
+.intro-foot { display: flex; align-items: end; gap: 1.5rem; opacity: 0; animation: intro-in .6s ease .2s forwards, intro-gone .4s ease 2.3s forwards; }
 .intro-bar { flex: 1; height: 1px; background: var(--border); position: relative; overflow: hidden; margin-bottom: .55rem; }
-.intro-bar::after { content: ""; position: absolute; inset: 0; background: var(--foreground); transform-origin: left; scale: 0 1; animation: intro-fill 1.7s cubic-bezier(.6, 0, .2, 1) .2s forwards; }
-[dir="rtl"] .intro-bar::after { transform-origin: right; }
-.intro-count { font-family: var(--font-mono), monospace; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; counter-reset: n var(--n); animation: intro-count 1.7s cubic-bezier(.6, 0, .2, 1) .2s forwards; }
+.intro-bar::after { content: ""; position: absolute; inset: 0; background: var(--foreground); transform-origin: left; scale: 0 1; animation: intro-fill 2s cubic-bezier(.6, 0, .2, 1) .2s forwards; }
+.intro-count { font-family: var(--font-mono); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; counter-reset: n var(--n); animation: intro-count 2s cubic-bezier(.6, 0, .2, 1) .2s forwards; }
 .intro-count::before { content: counter(n, decimal-leading-zero); }
 .intro-count::after { content: "%"; font-size: .35em; vertical-align: top; margin-inline-start: .15em; color: var(--muted); }
 @keyframes intro-in { to { opacity: 1; } }
 @keyframes intro-gone { to { opacity: 0; } }
 @keyframes intro-rise { to { translate: 0 0; } }
 @keyframes intro-leave { from { translate: 0 0; } to { translate: 0 -110%; } }
+@keyframes intro-zoom { to { scale: 1; } }
+@keyframes intro-unfold { to { grid-template-columns: 1fr; } }
+@keyframes intro-gap { to { margin-inline-start: .28em; } }
 @keyframes intro-fill { to { scale: 1 1; } }
 @keyframes intro-count { to { --n: 100; } }
+/* As the curtain lifts, the hero name rises into place under it */
+body:has(.intro) .hn-line { animation: hn-code 40s linear infinite, hn-enter .9s cubic-bezier(.2, .9, .1, 1) 2.6s both; }
+body:has(.intro) .hn-line + .hn-line { animation-delay: 0s, 2.7s; }
+@keyframes hn-enter { from { transform: translateY(35%); opacity: 0; } }
 @keyframes intro-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }

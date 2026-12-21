@@ -5,12 +5,14 @@ import { useEffect, useState } from "react";
 // Plays once per page load: a refresh plays it again, moving around the site does not.
 let played = false;
 
+type CSS = React.CSSProperties;
+
 /**
- * The opening: the name rises letter by letter out of a mask while a counter runs to 100,
- * then the letters leave upward and the screen lifts like a curtain to show the site.
- * Pure CSS, so it starts before the page hydrates; a click skips it, and it is off for
- * people who ask for reduced motion. Arabic is split by word, since splitting letters
- * would break how Arabic joins.
+ * The opening: "YA" rises first, then the rest of each word unfolds between the two letters
+ * until the full name stands, while a counter runs to 100; then the letters leave upward and
+ * the screen lifts like a curtain onto the site. On Arabic pages YA leaves and the Arabic name
+ * rises in its place, word by word, since splitting Arabic letters would break how they join.
+ * Pure CSS, so it starts before the page hydrates; a click skips it; off for reduced motion.
  */
 export function Intro({ name }: { name: string }) {
   const [show, setShow] = useState(() => !played);
@@ -21,7 +23,8 @@ export function Intro({ name }: { name: string }) {
 
   if (!show) return null;
   const arabic = /[\u0600-\u06FF]/.test(name);
-  const words = name.split(" ");
+  // The Latin name drives YA in both languages.
+  const latin = arabic ? ["Youssef", "Atia"] : name.split(" ");
   let i = 0;
 
   return (
@@ -38,21 +41,47 @@ export function Intro({ name }: { name: string }) {
         <span>Software Engineer · Cairo</span>
       </div>
 
-      <p className="intro-word">
-        {words.map((w, wi) => (
-          <span key={wi}>
-            {(arabic ? [w] : [...w]).map((ch, ci) => (
-              <span
-                key={ci}
-                className={`intro-ch${wi > 0 ? " dim" : ""}`}
-                style={{ "--i": i++ } as React.CSSProperties}
-              >
-                {ch}
+      <div className="intro-stage">
+        <p className={`intro-word${arabic ? " ya-only" : ""}`} dir="ltr">
+          {latin.map((w, wi) => {
+            const [first, ...rest] = [...w];
+            return (
+              <span key={wi} className="intro-w">
+                <span className="intro-ch" style={{ "--i": i++, "--t": `${0.15 + wi * 0.12}s` } as CSS}>
+                  {first}
+                </span>
+                {!arabic && (
+                  <span className="intro-rest">
+                    <span>
+                      {rest.map((ch, ci) => (
+                        <span
+                          key={ci}
+                          className="intro-ch"
+                          style={{ "--i": i++, "--t": `${1.05 + ci * 0.045 + wi * 0.06}s` } as CSS}
+                        >
+                          {ch}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                )}
+              </span>
+            );
+          })}
+        </p>
+
+        {arabic && (
+          <p className="intro-ar">
+            {name.split(" ").map((w, wi) => (
+              <span key={wi}>
+                <span className="intro-ch" style={{ "--i": wi, "--t": `${1.15 + wi * 0.12}s` } as CSS}>
+                  {w}
+                </span>
               </span>
             ))}
-          </span>
-        ))}
-      </p>
+          </p>
+        )}
+      </div>
 
       <div className="intro-foot" dir="ltr">
         <span className="font-mono text-[11px] uppercase tracking-[.08em] text-muted">Loading</span>

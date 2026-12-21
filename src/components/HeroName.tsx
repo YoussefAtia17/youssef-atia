@@ -16,6 +16,7 @@ export function HeroName({ name, latin }: { name: string; latin: boolean }) {
     const lines = Array.from(el.querySelectorAll<HTMLElement>(".hn-line"));
     let frame = 0;
     let mouse: { x: number; y: number } | null = null;
+    let onScreen = true;
 
     const paint = () => {
       frame = 0;
@@ -36,7 +37,7 @@ export function HeroName({ name, latin }: { name: string; latin: boolean }) {
       if (!frame) frame = requestAnimationFrame(paint);
     };
     const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || !onScreen) return;
       mouse = { x: e.clientX, y: e.clientY };
       kick();
     };
@@ -45,12 +46,20 @@ export function HeroName({ name, latin }: { name: string; latin: boolean }) {
       kick();
     };
 
+    // Off screen: stop the drifting code and ignore the mouse, so the rest of the page pays nothing.
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      el.toggleAttribute("data-off", !onScreen);
+    });
+    io.observe(el);
+
     paint();
     window.addEventListener("scroll", kick, { passive: true });
     window.addEventListener("pointermove", move, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(frame);
+      io.disconnect();
       window.removeEventListener("scroll", kick);
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
