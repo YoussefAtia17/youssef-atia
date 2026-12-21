@@ -4,6 +4,7 @@ import { certifications, education, experience, type Certification, type Timelin
 import { pick, type Localized } from "@/content/types";
 import { Section, Tag, Window } from "../Section";
 import { TimelineProgress } from "../TimelineProgress";
+import { CertificateViewer, type ViewerCert } from "../CertificateViewer";
 
 export function Experience({ locale, dict }: { locale: Locale; dict: Dictionary["experience"] }) {
   return (
@@ -27,7 +28,7 @@ export function Experience({ locale, dict }: { locale: Locale; dict: Dictionary[
         <p className="rounded-md bg-accent/10 px-2 py-1 font-mono text-xs text-accent">{pick(education.date, locale)}</p>
       </Window>
 
-      <Certificates title={dict.certifications} locale={locale} />
+      <Certificates dict={dict} locale={locale} />
     </Section>
   );
 }
@@ -69,20 +70,32 @@ function TimelineEntry({ item, locale }: { item: TimelineItem; locale: Locale })
 }
 
 /** A scrollable shelf of certificate cards: the certificate itself on top, then what it is, who issued it and when. */
-function Certificates({ title, locale }: { title: string; locale: Locale }) {
+function Certificates({ dict, locale }: { dict: Dictionary["experience"]; locale: Locale }) {
+  // Only certificates with a picture open in the viewer; data-cert is the position in this list.
+  const viewable: ViewerCert[] = [];
+  const viewerIndex = certifications.map((c) => {
+    if (!c.image) return undefined;
+    viewable.push({ name: text(c.name, locale), issuer: text(c.issuer, locale), date: c.date && pick(c.date, locale), image: c.image, url: c.url });
+    return viewable.length - 1;
+  });
   return (
     <div className="mt-16">
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
+        <h3 className="text-2xl font-bold tracking-tight">{dict.certifications}</h3>
         <span className="font-mono text-xs text-muted" dir="ltr">
           {String(certifications.length).padStart(2, "0")} files
         </span>
       </div>
       <ul className="cert-shelf -mx-6 mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4">
         {certifications.map((c, i) => (
-          <CertificateCard key={c.image ?? text(c.name, locale)} cert={c} index={i} locale={locale} />
+          <CertificateCard key={c.image ?? text(c.name, locale)} cert={c} index={i} viewerIndex={viewerIndex[i]} locale={locale} />
         ))}
       </ul>
+      <CertificateViewer
+        certs={viewable}
+        rtl={locale === "ar"}
+        labels={{ close: dict.close, next: dict.nextCert, prev: dict.prevCert, verify: dict.verify }}
+      />
     </div>
   );
 }
@@ -90,7 +103,7 @@ function Certificates({ title, locale }: { title: string; locale: Locale }) {
 /** Certificate fields are plain text or EN/AR. */
 const text = (v: string | Localized, locale: Locale) => (typeof v === "string" ? v : pick(v, locale));
 
-function CertificateCard({ cert, index, locale }: { cert: Certification; index: number; locale: Locale }) {
+function CertificateCard({ cert, index, viewerIndex, locale }: { cert: Certification; index: number; viewerIndex?: number; locale: Locale }) {
   const name = text(cert.name, locale);
   const issuer = text(cert.issuer, locale);
   const body = (
@@ -130,7 +143,7 @@ function CertificateCard({ cert, index, locale }: { cert: Certification; index: 
   return (
     <li className="w-[17rem] shrink-0 snap-start sm:w-[20rem]">
       {cert.url || cert.image ? (
-        <a href={cert.url ?? cert.image} target="_blank" rel="noreferrer" className={cls}>
+        <a href={cert.image ?? cert.url} data-cert={viewerIndex} target="_blank" rel="noreferrer" className={`${cls} ${cert.image ? "cursor-zoom-in" : ""}`}>
           {body}
         </a>
       ) : (

@@ -112,7 +112,11 @@
   "experience": {
     "title": "الخبرات",
     "education": "التعليم",
-    "certifications": "الشهادات"
+    "certifications": "الشهادات",
+    "close": "إغلاق",
+    "nextCert": "الشهادة اللي بعدها",
+    "prevCert": "الشهادة اللي قبلها",
+    "verify": "تحقق منها"
   },
   "contact": {
     "title": "يلا نشتغل سوا",

@@ -112,7 +112,11 @@
   "experience": {
     "title": "Experience",
     "education": "Education",
-    "certifications": "Certifications"
+    "certifications": "Certifications",
+    "close": "Close",
+    "nextCert": "Next certificate",
+    "prevCert": "Previous certificate",
+    "verify": "Verify"
   },
   "contact": {
     "title": "Let's work together",

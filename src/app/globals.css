@@ -668,6 +668,16 @@ body:has(.intro) .hn-line { opacity: 0; }
   box-shadow: inset 0 0 0 6px var(--surface-2), inset 0 0 0 7px var(--border);
 }
 
+/* The certificate viewer's frame: a dark mat with a thin edge, the certificate floating inside. */
+.cert-frame {
+  padding: clamp(10px, 2vw, 22px);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #1d1d1f, #0e0e10);
+  border: 1px solid rgb(255 255 255 / .12);
+  box-shadow: 0 50px 120px -30px rgb(0 0 0 / .9), inset 0 1px 0 rgb(255 255 255 / .08);
+}
+.cert-frame img { box-shadow: 0 8px 30px -10px rgb(0 0 0 / .8); }
+
 /* Arabic inside code-style text: the code font's own fallback draws Arabic in a different face,
    so in RTL those lines use the main font, and only the Latin bits marked dir="ltr" stay monospace. */
 [dir="rtl"] .font-mono { font-family: var(--font-sans); }
