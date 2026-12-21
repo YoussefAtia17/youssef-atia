@@ -66,7 +66,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
   const [inView, setInView] = useState(false);
 
   // Everything that moves lives here and is written straight to the DOM in one rAF loop.
-  const anim = useRef({ pos: 0, target: 0, mx: 0, my: 0, tx: 0, ty: 0, W: 0, d1: 0, d2: 0, frame: 0, reduce: false });
+  const anim = useRef({ pos: 0, target: 0, mx: 0, my: 0, tx: 0, ty: 0, W: 0, d1: 0, d2: 0, frame: 0, last: 0, hold: false, reduce: false });
 
   const kickRef = useRef<() => void>(() => {});
   const kick = () => kickRef.current();
@@ -76,12 +76,17 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
     const el = stage.current;
     if (!el) return;
     const a = anim.current;
-    const paint = () => {
+    const paint = (now: number) => {
       a.frame = 0;
-      const k = a.reduce ? 1 : 0.085;
-      if (!drag.current.on) a.pos += (a.target - a.pos) * k;
-      a.mx += (a.tx - a.mx) * 0.08;
-      a.my += (a.ty - a.my) * 0.08;
+      // Time-based easing, so it settles just as fast at 60 or 120 Hz: about a third of a second,
+      // like a native scroll snapping into place.
+      const dt = Math.min(64, a.last ? now - a.last : 16.7);
+      a.last = now;
+      const k = a.reduce ? 1 : 1 - Math.exp(-dt / 70);
+      if (!drag.current.on && !a.hold) a.pos += (a.target - a.pos) * k;
+      const lean = 1 - Math.exp(-dt / 200);
+      a.mx += (a.tx - a.mx) * lean;
+      a.my += (a.ty - a.my) * lean;
       // A calm flat row: the front card big in the middle, its neighbours a bit smaller on each
       // side with a gap between them, nothing tilted and nothing overlapping. The rest slide in
       // from the edges as you spin, and the row loops. Every curve is smooth in r.
@@ -106,8 +111,11 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
         card.style.setProperty("--dim", (0.45 * e).toFixed(3));
       });
       const moving = Math.abs(a.target - a.pos) > 0.0005 || Math.abs(a.tx - a.mx) > 0.002 || Math.abs(a.ty - a.my) > 0.002;
-      if (moving || drag.current.on) a.frame = requestAnimationFrame(paint);
-      else a.pos = a.target;
+      if (moving || drag.current.on || a.hold) a.frame = requestAnimationFrame(paint);
+      else {
+        a.pos = a.target;
+        a.last = 0;
+      }
     };
     const kick = () => {
       if (!a.frame) a.frame = requestAnimationFrame(paint);
@@ -117,9 +125,10 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
     const layout = () => {
       const W = el.clientWidth;
       const small = W < 640;
-      // Wide screens: the front card and both neighbours fit whole; phones: the neighbours peek in.
-      const gap = small ? 14 : 28;
-      const cw = small ? W * 0.76 : Math.min((W / 2 - 16 - gap) / (0.5 + SIDE), 680);
+      // The front card gets most of the width so the preview reads well; its neighbours peek in
+      // from the edges (dimmed) to show there's more to swipe to.
+      const gap = small ? 12 : 28;
+      const cw = small ? W * 0.84 : Math.min(W * 0.6, 900);
       el.style.setProperty("--cw", `${cw}px`);
       const ch = cards.current[0]?.offsetHeight ?? cw * 0.7;
       el.style.setProperty("--oy", `${ch / 2 + 40}px`);
@@ -131,7 +140,30 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
     layout();
     const ro = new ResizeObserver(layout);
     ro.observe(el);
+
+    // A sideways trackpad swipe (or shift + wheel) moves the row under your fingers, then it snaps
+    // to the nearest card once you let go. Up/down still scrolls the page.
+    let idle = 0;
+    const onWheel = (e: WheelEvent) => {
+      const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+      if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+      e.preventDefault();
+      a.hold = true;
+      a.pos += (sign * dx) / (a.d1 || 400);
+      kick();
+      clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        a.hold = false;
+        const landing = Math.round(a.pos);
+        a.target = landing;
+        setTurn(landing);
+        kick();
+      }, 90);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
     return () => {
+      el.removeEventListener("wheel", onWheel);
+      clearTimeout(idle);
       ro.disconnect();
       cancelAnimationFrame(a.frame);
       a.frame = 0;
@@ -224,7 +256,8 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
     if (e.button !== 0) return;
     const a = anim.current;
     drag.current = { x: e.clientX, from: a.pos, on: true, moved: false, lastX: e.clientX, lastT: performance.now(), v: 0 };
-    const perStep = Math.max(120, a.W * 0.3);
+    // One card step is the distance between card centres, so the row stays under your finger.
+    const perStep = a.d1 || 400;
     const move = (ev: PointerEvent) => {
       const dx = ev.clientX - drag.current.x;
       if (Math.abs(dx) > 6) drag.current.moved = true;
@@ -242,8 +275,13 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
       removeEventListener("pointercancel", up);
       drag.current.on = false;
       if (!drag.current.moved) return;
-      // A flick carries the ring on a little further.
-      const landing = Math.round(a.pos - (sign * drag.current.v * 180) / perStep);
+      // A flick carries the row on, like a native scroll: further the faster you throw it.
+      const v = performance.now() - drag.current.lastT > 80 ? 0 : drag.current.v;
+      let landing = Math.round(a.pos - (sign * v * 260) / perStep);
+      const start = Math.round(drag.current.from);
+      // Any real flick moves at least one card, even a short one.
+      if (landing === start && Math.abs(v) > 0.25) landing = start - sign * Math.sign(v);
+      landing = Math.max(start - 3, Math.min(start + 3, landing));
       setTurn(landing);
       anim.current.target = landing;
       kick();
