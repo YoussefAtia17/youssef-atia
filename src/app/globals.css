@@ -591,8 +591,6 @@ body {
   padding: clamp(1.25rem, 4vw, 2.5rem);
   background: var(--background); color: var(--foreground);
   cursor: pointer;
-  clip-path: inset(0 0 0 0);
-  animation: intro-out 1s cubic-bezier(.76, 0, .24, 1) 2.55s forwards;
 }
 .intro-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: intro-in .6s ease .1s forwards, intro-gone .4s ease 2.3s forwards; }
 .intro-stage { display: grid; place-items: center; }
@@ -607,7 +605,7 @@ body {
 .intro-w + .intro-w { margin-inline-start: 0; animation: intro-gap .9s cubic-bezier(.7, 0, .2, 1) .95s forwards; }
 .intro-rest { display: inline-grid; grid-template-columns: 0fr; animation: intro-unfold .9s cubic-bezier(.7, 0, .2, 1) .95s forwards; }
 .intro-rest > span { display: inline-flex; min-width: 0; overflow: hidden; }
-.intro-ch { display: inline-block; will-change: transform; translate: 0 110%; animation: intro-rise .8s cubic-bezier(.2, .9, .1, 1) var(--t) forwards, intro-leave .5s cubic-bezier(.7, 0, .84, 0) calc(2.3s + var(--i) * 18ms) forwards; }
+.intro-ch { display: inline-block; will-change: transform; translate: 0 110%; animation: intro-rise .8s cubic-bezier(.2, .9, .1, 1) var(--t) forwards; }
 .intro-w:nth-child(2) .intro-ch { color: color-mix(in srgb, var(--foreground) 34%, var(--background)); }
 /* Arabic: YA (Latin) first, then it leaves and the Arabic name rises in its place */
 .intro-ar { font-weight: 800; font-size: clamp(3rem, 11vw, 9rem); line-height: 1.25; display: flex; gap: .25em; }
@@ -631,10 +629,8 @@ body {
 @keyframes intro-fill { to { scale: 1 1; } }
 @keyframes intro-count { to { --n: 100; } }
 /* As the curtain lifts, the hero name rises into place under it */
-body:has(.intro) .hn-line { animation: hn-code 40s linear infinite, hn-enter .9s cubic-bezier(.2, .9, .1, 1) 2.6s both; }
-body:has(.intro) .hn-line + .hn-line { animation-delay: 0s, 2.7s; }
-@keyframes hn-enter { from { transform: translateY(35%); opacity: 0; } }
-@keyframes intro-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+/* The hero name waits, invisible, right where it will be: the intro's name flies onto it and the two cross-fade (Intro.tsx). */
+body:has(.intro) .hn-line { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
 
 /* ---- Liquid glass (top bar) ---- */
