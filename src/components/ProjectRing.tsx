@@ -38,11 +38,13 @@ export type RingText = {
   of: string;
 };
 
+/** Size of every card beside the front one. */
+const SIDE = 0.66;
 const wrap = (v: number, n: number) => ((((v + n / 2) % n) + n) % n) - n / 2;
 
 /**
- * The projects as a looping row on one level: the one in front is big and plays its clip, the
- * rest step out to each side, smaller, turned in and dimmer.
+ * The projects as a calm looping row: the one in front is big and plays its clip, the others sit
+ * flat beside it, a bit smaller and dimmer, with a gap between each.
  * Spin it with the arrows, a drag or swipe, or the arrow keys; the ring leans after the mouse.
  * Tapping the card in front grows its preview into the middle of the screen (a view transition
  * where supported), with what the project does underneath and the tools beside it.
@@ -64,7 +66,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
   const [inView, setInView] = useState(false);
 
   // Everything that moves lives here and is written straight to the DOM in one rAF loop.
-  const anim = useRef({ pos: 0, target: 0, mx: 0, my: 0, tx: 0, ty: 0, W: 0, d1: 0, d2: 0, turnDeg: 0, frame: 0, reduce: false });
+  const anim = useRef({ pos: 0, target: 0, mx: 0, my: 0, tx: 0, ty: 0, W: 0, d1: 0, d2: 0, frame: 0, reduce: false });
 
   const kickRef = useRef<() => void>(() => {});
   const kick = () => kickRef.current();
@@ -80,9 +82,9 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
       if (!drag.current.on) a.pos += (a.target - a.pos) * k;
       a.mx += (a.tx - a.mx) * 0.08;
       a.my += (a.ty - a.my) * 0.08;
-      // One row, one level, every project in view: the front card in the middle, the others
-      // step out to each side, smaller, turned in and dimmer (a coverflow), and the row loops.
-      // Every curve below is smooth in r, so a card glides through each step without a kink.
+      // A calm flat row: the front card big in the middle, its neighbours a bit smaller on each
+      // side with a gap between them, nothing tilted and nothing overlapping. The rest slide in
+      // from the edges as you spin, and the row loops. Every curve is smooth in r.
       const lo = -Math.floor(n / 2) - 0.5;
       cards.current.forEach((card, i) => {
         if (!card) return;
@@ -91,18 +93,17 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
         const dir = Math.sign(rel);
         const e = Math.sin((Math.min(r, 1) * Math.PI) / 2);
         const front = 1 - e;
-        const x = sign * dir * (a.d2 * r + (a.d1 - a.d2) * e) + a.mx * 14 * front;
-        const y = a.my * 12;
-        const scale = 1 - 0.06 * r - 0.12 * e;
-        const ry = sign * dir * a.turnDeg * e + a.mx * 7 * front ** 2;
-        const rx = -a.my * 6 * front ** 2;
-        // Fade only while a card wraps from one end of the row to the other.
+        const x = sign * dir * (a.d2 * r + (a.d1 - a.d2) * e) + a.mx * 12 * front;
+        const y = a.my * 10;
+        const scale = 1 - (1 - SIDE) * e;
+        const ry = a.mx * 6 * front ** 2;
+        const rx = -a.my * 5 * front ** 2;
         const fade = Math.min(1, (rel - lo) / 0.5, (lo + n - rel) / 0.5);
-        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(1400px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
         card.style.zIndex = String(100 - Math.round(r * 10));
         card.style.opacity = Math.max(0, fade).toFixed(3);
         card.style.visibility = fade <= 0.01 ? "hidden" : "";
-        card.style.setProperty("--dim", Math.min(0.55, 0.12 * e + 0.1 * r).toFixed(3));
+        card.style.setProperty("--dim", (0.45 * e).toFixed(3));
       });
       const moving = Math.abs(a.target - a.pos) > 0.0005 || Math.abs(a.tx - a.mx) > 0.002 || Math.abs(a.ty - a.my) > 0.002;
       if (moving || drag.current.on) a.frame = requestAnimationFrame(paint);
@@ -116,15 +117,15 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
     const layout = () => {
       const W = el.clientWidth;
       const small = W < 640;
-      // Wide screens: size the front card so the whole row (four cards out on one side) fits.
-      // Phones: the front card is big and its neighbours peek in from the edges.
-      const reach = 0.7 + 0.21 * Math.floor(n / 2 - 1) + 0.2;
-      const cw = small ? W * 0.72 : Math.min((W / 2 - 12) / reach, 600);
+      // Wide screens: the front card and both neighbours fit whole; phones: the neighbours peek in.
+      const gap = small ? 14 : 28;
+      const cw = small ? W * 0.76 : Math.min((W / 2 - 16 - gap) / (0.5 + SIDE), 680);
       el.style.setProperty("--cw", `${cw}px`);
       const ch = cards.current[0]?.offsetHeight ?? cw * 0.7;
       el.style.setProperty("--oy", `${ch / 2 + 40}px`);
       el.style.height = `${ch + 80}px`;
-      Object.assign(a, { W, d1: cw * (small ? 0.66 : 0.7), d2: cw * (small ? 0.2 : 0.21), turnDeg: small ? 40 : 48 });
+      // Centre to centre: front to first neighbour, then neighbour to neighbour (same size).
+      Object.assign(a, { W, d1: cw / 2 + gap + (cw * SIDE) / 2, d2: cw * SIDE + gap });
       kick();
     };
     layout();
@@ -396,6 +397,18 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
         >
           <span className="inline-block rtl:rotate-180">→</span>
         </button>
+      </div>
+      <div className="mt-5 flex justify-center gap-2" dir="ltr">
+        {items.map((it, i) => (
+          <button
+            key={it.slug}
+            type="button"
+            onClick={() => goTo(i)}
+            aria-label={it.title}
+            aria-current={i === active}
+            className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-8 bg-accent" : "w-1.5 bg-border hover:bg-muted"}`}
+          />
+        ))}
       </div>
 
       {shown && (
