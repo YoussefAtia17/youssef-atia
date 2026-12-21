@@ -341,7 +341,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
                     fill
                     draggable={false}
                     sizes="(min-width: 1024px) 720px, 80vw"
-                    className="object-contain"
+                    className="object-cover object-top"
                   />
                 )}
                 {p.video && (
@@ -353,7 +353,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
                     preload="none"
                     aria-hidden
                     tabIndex={-1}
-                    className="absolute inset-0 size-full object-contain opacity-0 transition-opacity duration-700 data-[playing]:opacity-100"
+                    className="absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-700 data-[playing]:opacity-100"
                   />
                 )}
               </div>
@@ -439,7 +439,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
 
               <div className={`relative aspect-video w-full overflow-hidden bg-gradient-to-br ${shown.cover}`} style={{ viewTransitionName: "work-media" }}>
                 {shown.image && (
-                  <Image quality={90} src={shown.image} alt={shown.title} fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-contain" />
+                  <Image quality={90} src={shown.image} alt={shown.title} fill sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover object-top" />
                 )}
                 {shown.video && (
                   <video
@@ -450,7 +450,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
                     autoPlay
                     aria-hidden
                     tabIndex={-1}
-                    className="absolute inset-0 size-full object-contain"
+                    className="absolute inset-0 size-full object-cover object-top"
                   />
                 )}
               </div>
