@@ -72,10 +72,18 @@ export const experience: TimelineItem[] = [
     place: { en: "Self-employed · Cairo", ar: "شغل حر · القاهرة" },
     date: { en: "Sep 2026 – Present", ar: "سبتمبر 2026 – لحد دلوقتي" },
     text: {
-      en: "Three systems for two paying clients, each one designed, built and shipped end-to-end on my own.",
-      ar: "3 سيستمات لعميلين بيدفعوا، كل واحد صمّمته وبنيته وسلّمته من أوله لآخره لوحدي.",
+      en: "Five systems for four paying clients in Egypt and Saudi Arabia, each one designed, built and shipped end-to-end on my own.",
+      ar: "5 سيستمات لـ 4 عملاء بيدفعوا في مصر والسعودية، كل واحد صمّمته وبنيته وسلّمته من أوله لآخره لوحدي.",
     },
     points: [
+      {
+        en: "Maab (client in Saudi Arabia): digital loyalty cards in Apple and Google Wallet, a native iOS app for shops, and the Hayyak order pager.",
+        ar: "مآب (عميل في السعودية): كروت ولاء رقمية في Apple وGoogle Wallet، وتطبيق iOS للمحلات، و«حيّاك» لنداء الطلبات.",
+      },
+      {
+        en: "Abu Nageela (Shell distributor, Egypt): an oil finder by car model, online orders and bookings, and a control panel with instant Telegram alerts.",
+        ar: "أبو نجيلة (موزّع Shell، مصر): اختيار الزيت حسب العربية، طلبات وحجوزات أونلاين، ولوحة تحكم بتنبيهات تيليجرام فورية.",
+      },
       {
         en: "MRC (Aser Watch): the deals and treasury back-office the client's staff uses every day, with WhatsApp reminders, payroll and a locked daily/monthly closing.",
         ar: "MRC (Aser Watch): سيستم الصفقات والخزنة اللي فريق العميل بيشتغل عليه كل يوم، بتذكيرات واتساب ومرتبات وقفل يومي وشهري للخزنة.",

@@ -10,6 +10,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary["hero"
   const stats = [
     { value: `${featuredProjects.length + earlierProjects.length}`, label: dict.stats.projects },
     { value: String(clients), label: dict.stats.clients },
+    { value: "2", label: dict.stats.countries, exact: true },
   ];
 
   return (
@@ -74,13 +75,13 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary["hero"
             </div>
           </div>
 
-          <dl className="flex gap-10">
+          <dl className="flex flex-wrap gap-x-10 gap-y-6">
             {stats.map((s, i) => (
               <div key={s.label} className="border-s border-border ps-5">
                 <dt className="font-mono text-[11px] text-muted">0{i + 1}</dt>
                 <dd className="mt-1 font-mono text-5xl font-semibold tracking-tight">
                   {s.value}
-                  <span className="text-muted">+</span>
+                  {!s.exact && <span className="text-muted">+</span>}
                 </dd>
                 <dd className="mt-1 text-xs text-muted">{s.label}</dd>
               </div>

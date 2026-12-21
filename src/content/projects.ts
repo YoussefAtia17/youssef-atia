@@ -125,6 +125,90 @@ export const featuredProjects: Project[] = [
     },
   },
   {
+    slug: "maab",
+    video: "/projects/maab/preview.mp4",
+    kinds: ["web", "mobile", "client"],
+    privateCode: true,
+    title: { en: "Maab: Digital Loyalty Cards", ar: "مآب: بطاقات ولاء رقمية" },
+    summary: {
+      en: "A loyalty platform for shops in Saudi Arabia: stamp cards that live in Apple Wallet and Google Wallet, an iOS app for the shop to add stamps and design the card, and Hayyak, an order pager that alerts customers on the lock screen.",
+      ar: "منصة ولاء للمحلات في السعودية: كروت أختام بتتحفظ في Apple Wallet وGoogle Wallet، تطبيق iOS للمحل يضيف بيه الأختام ويصمّم الكارت، و«حيّاك» لنداء الطلبات بتنبيه على شاشة القفل.",
+    },
+    badge: { en: "Client · Saudi Arabia", ar: "عميل · السعودية" },
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Apple Wallet", "Google Wallet", "SwiftUI", "Google Cloud"],
+    live: "https://maab-cards.com",
+    cover: "from-amber-300 to-emerald-800",
+    image: "/projects/maab/00_cover.webp",
+    gallery: [
+      "/projects/maab/00_cover.webp",
+      "/projects/maab/06_app.webp",
+      "/projects/maab/01_studio.webp",
+      "/projects/maab/02_dashboard.webp",
+      "/projects/maab/03_how.webp",
+      "/projects/maab/04_features.webp",
+      "/projects/maab/07_pager.webp",
+      "/projects/maab/08_pager_dashboard.webp",
+      "/projects/maab/09_pager_compare.webp",
+      "/projects/maab/05_for.webp",
+    ],
+    details: {
+      context: {
+        en: "A client in Saudi Arabia wanted cafés, salons and restaurants to replace paper stamp cards with something customers can't lose: a card in the phone's wallet, with no app to download.",
+        ar: "عميل في السعودية كان عايز الكافيهات والصالونات والمطاعم يبطّلوا كروت الأختام الورق، ويستبدلوها بحاجة الزبون مستحيل يضيّعها: كارت في محفظة الموبايل، من غير ما ينزّل أي تطبيق.",
+      },
+      overview: {
+        en: "The customer scans the shop's QR, enters a name and phone, and adds the card to Apple Wallet or Google Wallet. At the counter, staff add a stamp by scanning or searching the phone, and the card updates on the customer's lock screen in seconds. When it fills up, the reward is ready. The shop designs its card, sends offers and follows its numbers from the web dashboard or the iOS app.",
+        ar: "الزبون بيمسح QR المحل، يكتب اسمه ورقمه، ويضيف الكارت لـ Apple Wallet أو Google Wallet. عند الكاشير الموظف بيضيف ختم بالمسح أو بالبحث برقم الموبايل، والكارت بيتحدّث على شاشة قفل الزبون في ثواني. ولما يكمل، المكافأة بتبقى جاهزة. والمحل بيصمّم الكارت ويبعت عروض ويتابع أرقامه من لوحة الويب أو تطبيق iOS.",
+      },
+      modules: [
+        {
+          title: { en: "Wallet cards", ar: "كروت في المحفظة" },
+          body: {
+            en: "Signed Apple Wallet passes and Google Wallet cards in the shop's own logo and colours. Each stamp updates the card and shows a notification, and the card reminds customers when they're near the branch.",
+            ar: "كروت Apple Wallet موقّعة وكروت Google Wallet بلوجو المحل وألوانه. كل ختم بيحدّث الكارت ويطلّع إشعار، والكارت بيفكّر الزبون لما يقرّب من الفرع.",
+          },
+        },
+        {
+          title: { en: "Card designer", ar: "تصميم الكارت" },
+          body: {
+            en: "Ready templates for cafés, salons, restaurants, car washes and more; the shop sets the logo, colours, stamp icon, number of stamps and the reward, with a live preview for Apple and Google.",
+            ar: "قوالب جاهزة للكافيه والصالون والمطعم ومغسلة العربيات وغيرهم؛ المحل بيحدد اللوجو والألوان وشكل الختم وعدد الأختام والمكافأة، بمعاينة لحظية لـ Apple وGoogle.",
+          },
+        },
+        {
+          title: { en: "Shop app for iOS", ar: "تطبيق المحل على iOS" },
+          body: {
+            en: "A native iOS app for owners and staff: add a stamp with the native QR scanner, design the card, see the day's numbers and call orders, with push notifications.",
+            ar: "تطبيق iOS للمالك والموظفين: إضافة ختم بماسح QR من الموبايل، تصميم الكارت، أرقام اليوم، ونداء الطلبات، مع إشعارات.",
+          },
+        },
+        {
+          title: { en: "Hayyak order pager", ar: "«حيّاك» لنداء الطلبات" },
+          body: {
+            en: "Instead of a buzzer, the customer scans a QR with the order and gets a lock-screen alert when it's ready, then can rate the visit. The shop sees waiting times and ratings.",
+            ar: "بدل جهاز النداء، الزبون بيمسح QR مع الطلب ويجيله تنبيه على شاشة القفل لما يجهز، وبعدها يقيّم الزيارة. والمحل بيشوف أوقات الانتظار والتقييمات.",
+          },
+        },
+        {
+          title: { en: "Dashboard, staff and billing", ar: "لوحة التحكم والموظفين والاشتراك" },
+          body: {
+            en: "Stats, customers, offers and messages, up to 10 branches, staff roles with permissions and an activity log, monthly plans with receipts, and an admin panel for the platform.",
+            ar: "إحصائيات وعملاء وعروض ورسايل، لحد 10 فروع، صلاحيات للموظفين وسجل نشاط، باقات شهرية بإيصالات، ولوحة إدارة للمنصة كلها.",
+          },
+        },
+      ],
+      engineering: [
+        { en: "Apple Wallet passes signed on the server, with the Wallet web service and APNs push so cards update live", ar: "كروت Apple Wallet بتتوقّع على السيرفر، مع Wallet web service وإشعارات APNs عشان الكروت تتحدّث لحظيًا" },
+        { en: "Google Wallet through its REST API with a signed “Save to Google Wallet” link", ar: "Google Wallet عن طريق الـ REST API بلينك «Save to Google Wallet» موقّع" },
+        { en: "Card updates go through a Postgres outbox queue; a worker pushes to Apple and Google with retries, so a failure never loses a stamp", ar: "تحديثات الكروت بتعدّي على outbox queue في Postgres، وworker بيبعتها لـ Apple وGoogle مع إعادة المحاولة، فأي فشل مبيضيّعش ختم" },
+        { en: "Anti-fraud: a daily stamp limit and row locking, so two scans at the same moment can't double-stamp", ar: "حماية من التلاعب: حد يومي للأختام وقفل للصف، فمسحتين في نفس اللحظة مستحيل يحسبوا ختمين" },
+        { en: "Ready to run on Google Cloud in Dammam (Cloud Run and Cloud SQL) so the data can stay inside Saudi Arabia, with a one-command deploy script", ar: "جاهز يشتغل على Google Cloud في الدمام (Cloud Run وCloud SQL) عشان البيانات تفضل جوه السعودية، بسكربت نشر بأمر واحد" },
+        { en: "Native SwiftUI app for iOS, plus an App Clip and Live Activity for the pager", ar: "تطبيق SwiftUI أصلي لـ iOS، وApp Clip وLive Activity لنداء الطلبات" },
+        { en: "Arabic-first interface with English, built right-to-left with logical CSS properties", ar: "الواجهة عربي أولًا مع إنجليزي، مبنية من اليمين للشمال بخصائص CSS المنطقية" },
+      ],
+    },
+  },
+  {
     slug: "playzone",
     video: "/projects/playzone/preview.mp4",
     kinds: ["web", "client"],
@@ -356,6 +440,83 @@ export const featuredProjects: Project[] = [
         { en: "Unique account names enforced in the database, even if the same request is sent twice at the same moment", ar: "مينفعش حسابين بنفس الاسم، ومتأمنة في الداتابيز حتى لو نفس الطلب اتبعت مرتين في نفس اللحظة" },
         { en: "Photos compressed in the browser before upload, and all times shown in local time", ar: "الصور بتتضغط في المتصفح قبل الرفع، وكل المواعيد بتظهر بالتوقيت المحلي" },
         { en: "Arabic, right-to-left interface built with vanilla JavaScript and Tailwind, split into modules (auth, deals, employees, treasury, export)", ar: "واجهة عربي من اليمين للشمال بـ JavaScript عادي وTailwind، ومقسّمة modules (الدخول، الديلز، الموظفين، الخزنة، التصدير)" },
+      ],
+    },
+  },
+  {
+    slug: "abo-ngila",
+    video: "/projects/abo-ngila/preview.mp4",
+    kinds: ["web", "client"],
+    privateCode: true,
+    title: { en: "Abu Nageela: Shell Oil Store & Booking", ar: "أبو نجيلة: متجر زيوت Shell وحجز الصيانة" },
+    summary: {
+      en: "Website and control panel for an authorised Shell oil distributor in Egypt: an oil finder by car model, a product catalogue with cart and WhatsApp orders, service bookings with live tracking, and an admin with instant order alerts.",
+      ar: "موقع ولوحة تحكم لموزّع معتمد لزيوت Shell في مصر: بتدخل عربيتك فيقولك الزيت المناسب، كتالوج منتجات بسلة وطلب على واتساب، حجز صيانة بتتبّع لحظي، ولوحة تحكم بتنبيهات فورية للطلبات.",
+    },
+    badge: { en: "Client · Egypt", ar: "عميل · مصر" },
+    stack: ["JavaScript", "Supabase", "PostgreSQL", "Edge Functions", "Telegram Bot", "Meta CAPI", "Vercel"],
+    live: "https://abo-ngila.vercel.app",
+    cover: "from-amber-400 to-red-600",
+    image: "/projects/abo-ngila/00_cover.webp",
+    gallery: [
+      "/projects/abo-ngila/00_cover.webp",
+      "/projects/abo-ngila/01_finder.webp",
+      "/projects/abo-ngila/02_products.webp",
+      "/projects/abo-ngila/03_wholesale.webp",
+      "/projects/abo-ngila/04_visit.webp",
+    ],
+    details: {
+      context: {
+        en: "An oil-change centre and authorised Shell distributor wanted customers to stop guessing which oil fits their car, to order or book without a phone call, and to get every new order in front of the staff right away.",
+        ar: "مركز تغيير زيت وموزّع معتمد لـ Shell كان عايز الزبون يعرف الزيت المناسب لعربيته من غير تخمين، ويطلب أو يحجز من غير مكالمة، وكل طلب جديد يوصل للموظفين في نفس اللحظة.",
+      },
+      overview: {
+        en: "The customer picks the car's make, model, year and mileage and gets the recommended Shell oil plus an alternative, with prices and a booking button. They can browse the catalogue, add to the cart and send the order on WhatsApp or pay by InstaPay or wallet, then follow the order or booking by its number or phone. The shop runs everything from a control panel: orders, bookings, prices, offers and car recommendations.",
+        ar: "الزبون بيختار ماركة العربية والموديل والسنة والكيلومترات، فيطلعله زيت Shell المناسب وبديل ليه بالأسعار وزرار حجز. يقدر يتصفّح الكتالوج ويضيف للسلة ويبعت الطلب على واتساب أو يدفع InstaPay أو محفظة، وبعدين يتابع الطلب أو الحجز برقمه أو بالموبايل. والمحل بيدير كل ده من لوحة تحكم: الطلبات والحجوزات والأسعار والعروض وترشيحات العربيات.",
+      },
+      modules: [
+        {
+          title: { en: "Oil finder", ar: "اختيار الزيت المناسب" },
+          body: {
+            en: "Make, model, year and kilometres give the best oil and an alternative with prices. The recommendations are a table the shop edits from the admin.",
+            ar: "الماركة والموديل والسنة والكيلومترات بيطلّعوا أنسب زيت وبديل بالأسعار. والترشيحات دي جدول المحل بيعدّله بنفسه من لوحة التحكم.",
+          },
+        },
+        {
+          title: { en: "Catalogue, cart and orders", ar: "الكتالوج والسلة والطلبات" },
+          body: {
+            en: "Products by category with pack sizes and prices including 14% VAT. Orders go to WhatsApp or are paid by InstaPay, Vodafone Cash or cash, and the customer can upload the transfer screenshot.",
+            ar: "المنتجات متقسّمة أقسام بأحجام العبوات والأسعار شاملة ضريبة 14%. الطلب بيتبعت على واتساب أو بيتدفع InstaPay أو فودافون كاش أو كاش، والزبون يقدر يرفع صورة التحويل.",
+          },
+        },
+        {
+          title: { en: "Bookings and tracking", ar: "الحجز والتتبّع" },
+          body: {
+            en: "Service bookings with a date and time. The customer tracks an order or booking by its code or phone, and sees status changes the moment the shop makes them.",
+            ar: "حجز خدمة بميعاد. الزبون بيتابع الطلب أو الحجز بالكود أو الموبايل، وبيشوف أي تغيير في الحالة أول ما المحل يعمله.",
+          },
+        },
+        {
+          title: { en: "Control panel", ar: "لوحة التحكم" },
+          body: {
+            en: "Overview of today's bookings and the month's income, orders with a sound alert, products and prices, offers, services, car recommendations, branches and warehouses, leads with CSV export, and a landing-page builder.",
+            ar: "نظرة عامة على حجوزات النهارده ودخل الشهر، طلبات بصوت تنبيه، المنتجات والأسعار، العروض، الخدمات، ترشيحات العربيات، الفروع والمخازن، العملاء المحتملين مع تصدير CSV، وصانع صفحات هبوط.",
+          },
+        },
+        {
+          title: { en: "Telegram alerts", ar: "تنبيهات تيليجرام" },
+          body: {
+            en: "Every new order is sent to the shop's Telegram chats, with a reminder if nobody handles it, and the payment screenshot arrives with the order number.",
+            ar: "كل طلب جديد بيتبعت على جروبات تيليجرام بتاعة المحل، وبيتفكّر تاني لو محدش مسكه، وصورة التحويل بتوصل برقم الطلب.",
+          },
+        },
+      ],
+      engineering: [
+        { en: "Supabase Postgres with row-level security; the admin works through authenticated sessions only", ar: "Supabase Postgres بـ RLS، ولوحة التحكم شغالة بجلسات دخول بس" },
+        { en: "Edge function for orders: a database trigger sends each new order to Telegram once, and a scheduled job re-alerts unhandled orders", ar: "Edge function للطلبات: trigger في الداتابيز بيبعت كل طلب جديد على تيليجرام مرة واحدة، وjob مجدول بيفكّر بالطلبات اللي محدش مسكها" },
+        { en: "The bot token lives in Supabase Vault and never reaches the browser", ar: "توكن البوت محفوظ في Supabase Vault ومبيوصلش للمتصفح أبدًا" },
+        { en: "Meta Conversions API from the server, alongside the pixels, for accurate ad tracking", ar: "Meta Conversions API من السيرفر جنب البيكسلات، عشان تتبّع الإعلانات يبقى دقيق" },
+        { en: "Fast static front end in vanilla JavaScript, Arabic and English; each deploy stamps a version so open tabs refresh themselves", ar: "واجهة static سريعة بـ JavaScript عادي، عربي وإنجليزي؛ وكل deploy بيحط رقم نسخة فالصفحات المفتوحة بتعمل refresh لوحدها" },
       ],
     },
   },
