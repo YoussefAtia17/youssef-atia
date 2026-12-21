@@ -64,7 +64,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
   const [inView, setInView] = useState(false);
 
   // Everything that moves lives here and is written straight to the DOM in one rAF loop.
-  const anim = useRef({ pos: 0, target: 0, mx: 0, my: 0, tx: 0, ty: 0, W: 0, gap1: 0, gap2: 0, frame: 0, reduce: false });
+  const anim = useRef({ pos: 0, target: 0, mx: 0, my: 0, tx: 0, ty: 0, W: 0, d1: 0, d2: 0, turnDeg: 0, frame: 0, reduce: false });
 
   const kickRef = useRef<() => void>(() => {});
   const kick = () => kickRef.current();
@@ -76,30 +76,33 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
     const a = anim.current;
     const paint = () => {
       a.frame = 0;
-      const k = a.reduce ? 1 : 0.11;
+      const k = a.reduce ? 1 : 0.085;
       if (!drag.current.on) a.pos += (a.target - a.pos) * k;
       a.mx += (a.tx - a.mx) * 0.08;
       a.my += (a.ty - a.my) * 0.08;
-      // One row, one level: the front card in the middle, the others step out to each side,
-      // smaller, turned in and dimmer, and the row loops round like a ring.
+      // One row, one level, every project in view: the front card in the middle, the others
+      // step out to each side, smaller, turned in and dimmer (a coverflow), and the row loops.
+      // Every curve below is smooth in r, so a card glides through each step without a kink.
+      const lo = -Math.floor(n / 2) - 0.5;
       cards.current.forEach((card, i) => {
         if (!card) return;
-        const rel = wrap(i - a.pos, n);
+        const rel = ((((i - a.pos - lo) % n) + n) % n) + lo;
         const r = Math.abs(rel);
         const dir = Math.sign(rel);
-        const near = Math.min(r, 1);
-        const far = Math.max(0, r - 1);
-        const x = sign * dir * (near * a.gap1 + far * a.gap2) + a.mx * 14 * (1 - Math.min(r, 1));
-        const y = a.my * (10 + 10 * (1 - Math.min(r, 1)));
-        const scale = 1 - 0.16 * Math.min(r, 1) - 0.08 * Math.min(far, 2.5);
-        const lift = (1 - Math.min(r, 1)) ** 2;
-        const ry = -sign * Math.max(-1, Math.min(1, rel)) * 28 + a.mx * 7 * lift;
-        const rx = -a.my * 6 * lift;
-        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(1400px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-        card.style.zIndex = String(Math.round(100 - r * 10));
-        card.style.opacity = String(Math.max(0, Math.min(1, n / 2 - r)).toFixed(3));
-        card.style.visibility = r > n / 2 - 0.02 ? "hidden" : "";
-        card.style.setProperty("--dim", Math.min(0.7, r * 0.24).toFixed(3));
+        const e = Math.sin((Math.min(r, 1) * Math.PI) / 2);
+        const front = 1 - e;
+        const x = sign * dir * (a.d2 * r + (a.d1 - a.d2) * e) + a.mx * 14 * front;
+        const y = a.my * 12;
+        const scale = 1 - 0.06 * r - 0.12 * e;
+        const ry = -sign * dir * a.turnDeg * e + a.mx * 7 * front ** 2;
+        const rx = -a.my * 6 * front ** 2;
+        // Fade only while a card wraps from one end of the row to the other.
+        const fade = Math.min(1, (rel - lo) / 0.5, (lo + n - rel) / 0.5);
+        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        card.style.zIndex = String(100 - Math.round(r * 10));
+        card.style.opacity = Math.max(0, fade).toFixed(3);
+        card.style.visibility = fade <= 0.01 ? "hidden" : "";
+        card.style.setProperty("--dim", Math.min(0.55, 0.12 * e + 0.1 * r).toFixed(3));
       });
       const moving = Math.abs(a.target - a.pos) > 0.0005 || Math.abs(a.tx - a.mx) > 0.002 || Math.abs(a.ty - a.my) > 0.002;
       if (moving || drag.current.on) a.frame = requestAnimationFrame(paint);
@@ -113,12 +116,15 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
     const layout = () => {
       const W = el.clientWidth;
       const small = W < 640;
-      const cw = small ? W * 0.74 : Math.min(W * 0.46, 600);
+      // Wide screens: size the front card so the whole row (four cards out on one side) fits.
+      // Phones: the front card is big and its neighbours peek in from the edges.
+      const reach = 0.7 + 0.21 * Math.floor(n / 2 - 1) + 0.2;
+      const cw = small ? W * 0.72 : Math.min((W / 2 - 12) / reach, 600);
       el.style.setProperty("--cw", `${cw}px`);
       const ch = cards.current[0]?.offsetHeight ?? cw * 0.7;
-      el.style.setProperty("--oy", `${ch / 2 + 36}px`);
-      el.style.height = `${ch + 72}px`;
-      Object.assign(a, { W, gap1: cw * (small ? 0.7 : 0.62), gap2: cw * (small ? 0.22 : 0.3) });
+      el.style.setProperty("--oy", `${ch / 2 + 40}px`);
+      el.style.height = `${ch + 80}px`;
+      Object.assign(a, { W, d1: cw * (small ? 0.66 : 0.7), d2: cw * (small ? 0.2 : 0.21), turnDeg: small ? 40 : 48 });
       kick();
     };
     layout();
@@ -287,7 +293,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
 
       <div
         ref={stage}
-        className="orbit-stage relative -mx-6 overflow-hidden select-none"
+        className="orbit-stage relative overflow-hidden select-none"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}

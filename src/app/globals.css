@@ -391,6 +391,7 @@ body {
   text-shadow: 0 0 80px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .if-big-parens { opacity: calc(1 - var(--a) * 2.5); display: inline-block; translate: calc(var(--a) * 1.2em) 0; }
+.if-ghost { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 40%, transparent); opacity: calc(clamp(0, (var(--a) - .3) * 1.5, 1) * .35); translate: 0 calc(-14svh * var(--a)); }
 .if-scroll { opacity: calc(1 - var(--a) * 4); }
 .if-kw { opacity: clamp(0, (var(--a) - 0.97) * 40, 1); }
 .if-big-ar { opacity: clamp(0, (var(--a) - 0.5) * 3, 1); }
@@ -425,11 +426,16 @@ body {
 .orbit-stage {
   --cw: 600px; --oy: 260px;
   isolation: isolate; /* keeps the cards' z-index below the opened project */
+  /* Wider than the text column, so the whole row fits. */
+  --sw: min(calc(100vw - 3rem), 1440px);
+  width: var(--sw);
+  margin-inline: calc((100% - var(--sw)) / 2);
   height: 640px;
   touch-action: pan-y;
   cursor: grab;
 }
 .orbit-stage:active { cursor: grabbing; }
+@media (max-width: 639px) { .orbit-stage { --sw: 100vw; } }
 .orbit-card {
   position: absolute;
   left: 50%;

@@ -93,6 +93,15 @@ export function IfScene({ dict, rtl }: { dict: Dict; rtl: boolean }) {
       <div data-stage className="if-stage sticky top-0 flex h-svh items-center overflow-hidden">
         <div className="glow absolute start-1/2 top-1/2 -z-10 size-[40rem] -translate-1/2 rtl:translate-x-1/2" aria-hidden />
 
+        {/* An outline of the word rises behind the sentence once the word has flown, as in the section intros. */}
+        <p
+          className={`if-big if-ghost pointer-events-none absolute inset-0 flex items-center justify-center font-bold ${rtl ? "font-sans" : "font-mono"}`}
+          dir="ltr"
+          aria-hidden
+        >
+          {rtl ? dict.word : "if()"}
+        </p>
+
         {/* The giant if() that opens the scene, flown into the sentence by --a. In Arabic it turns into لو as it lands. */}
         <p className="if-big pointer-events-none absolute inset-0 flex items-center justify-center font-mono font-bold" dir="ltr" aria-hidden>
           <span data-big-if className="if-big-word relative inline-block text-accent">

@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { earlierProjects, featuredProjects } from "@/content/projects";
 import { pick } from "@/content/types";
-import { Section, Tag } from "../Section";
+import { Section } from "../Section";
 import { ProjectRing, type RingItem, type RingText } from "../ProjectRing";
 import { Testimonials } from "../Testimonials";
 import { testimonials } from "@/content/testimonials";
@@ -46,36 +46,39 @@ export function Projects({ locale, dict }: { locale: Locale; dict: Dict }) {
       <ProjectRing items={items} t={t} rtl={locale === "ar"} />
       <p className="mt-4 text-center text-xs text-muted sm:hidden">{dict.ringHint}</p>
 
-      <div className="mt-16">
+      <div className="mt-24">
         <StatsStrip dict={dict} />
       </div>
 
       <Testimonials items={testimonials} locale={locale} title={dict.testimonials} />
 
-      <div className="mt-20 overflow-hidden rounded-xl border border-border bg-surface">
-        <p className="border-b border-border bg-surface-2/70 px-5 py-3 font-mono text-xs text-muted" dir="ltr">
-          <span className="text-accent">➜</span> ~ ls archive/ <span className="text-muted/60"># {dict.earlier}</span>
+      <div className="mt-28">
+        <p className="font-mono text-sm text-muted">
+          <span className="text-accent" dir="ltr">
+            {"// "}
+          </span>
+          {dict.earlier}
         </p>
-        <ul className="divide-y divide-border">
-          {earlierProjects.map((p) => (
-            <li key={p.slug} className="grid gap-2 px-5 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
-              <span className="font-medium">
-                <span className="font-mono text-accent" dir="ltr">
-                  ▸{" "}
-                </span>
-                {pick(p.title, locale)}
+        <ol className="mt-6 border-t border-border/70">
+          {earlierProjects.map((p, i) => (
+            <li
+              key={p.slug}
+              className="group relative grid gap-3 border-b border-border/70 py-7 transition-colors hover:bg-surface/40 sm:grid-cols-[3.5rem_18rem_1fr] sm:gap-6 sm:px-2"
+            >
+              <span className="absolute inset-y-0 start-0 w-px origin-top scale-y-0 bg-accent transition-transform duration-500 group-hover:scale-y-100" aria-hidden />
+              <span className="font-mono text-sm text-muted/50 transition-colors group-hover:text-accent" dir="ltr">
+                {String(i + 1).padStart(2, "0")}
               </span>
+              <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{pick(p.title, locale)}</h3>
               <div>
-                <p className="text-sm text-muted">{pick(p.summary, locale)}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {p.stack.map((s) => (
-                    <Tag key={s}>{s}</Tag>
-                  ))}
-                </div>
+                <p className="text-muted">{pick(p.summary, locale)}</p>
+                <p className="mt-3 font-mono text-xs text-accent/80" dir="ltr">
+                  {p.stack.map((s) => `--${s.toLowerCase().replace(/[^a-z0-9.+#]+/g, "-")}`).join("  ")}
+                </p>
               </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </Section>
   );
@@ -97,16 +100,19 @@ function StatsStrip({ dict }: { dict: Dict }) {
     { value: tech, label: dict.stats.tech },
   ];
   return (
-    <dl className="grid grid-cols-2 overflow-hidden rounded-xl border border-border bg-border gap-px md:grid-cols-4">
-      {stats.map((s) => (
-        <div key={s.label} className="group relative bg-surface p-5 transition hover:bg-surface-2/60 sm:p-6">
+    <dl className="grid grid-cols-2 gap-y-12 md:grid-cols-4">
+      {stats.map((s, i) => (
+        <div key={s.label} className="group relative border-s border-border ps-5 sm:ps-7">
+          <span className="absolute inset-y-0 -start-px w-px origin-top scale-y-0 bg-accent transition-transform duration-500 group-hover:scale-y-100" aria-hidden />
           <dt className="sr-only">{s.label}</dt>
-          <dd className="font-mono text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            <span className="text-accent">{s.value}</span>
-            <span className="text-muted/50">+</span>
+          <dd className="font-mono text-xs text-muted/50" dir="ltr" aria-hidden>
+            {String(i + 1).padStart(2, "0")}
           </dd>
-          <dd className="mt-2 text-xs leading-snug text-muted sm:text-sm">{s.label}</dd>
-          <span className="absolute inset-x-0 top-0 h-px scale-x-0 bg-accent transition duration-500 group-hover:scale-x-100" aria-hidden />
+          <dd className="mt-3 font-mono text-5xl font-bold tracking-tighter sm:text-7xl">
+            <span className="text-foreground transition-colors group-hover:text-accent">{s.value}</span>
+            <span className="text-accent">+</span>
+          </dd>
+          <dd className="mt-3 max-w-[14rem] text-sm leading-snug text-muted sm:text-base">{s.label}</dd>
         </div>
       ))}
     </dl>
