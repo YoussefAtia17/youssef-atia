@@ -94,7 +94,7 @@ export function ProjectRing({ items, t, rtl }: { items: RingItem[]; t: RingText;
         const x = sign * dir * (a.d2 * r + (a.d1 - a.d2) * e) + a.mx * 14 * front;
         const y = a.my * 12;
         const scale = 1 - 0.06 * r - 0.12 * e;
-        const ry = -sign * dir * a.turnDeg * e + a.mx * 7 * front ** 2;
+        const ry = sign * dir * a.turnDeg * e + a.mx * 7 * front ** 2;
         const rx = -a.my * 6 * front ** 2;
         // Fade only while a card wraps from one end of the row to the other.
         const fade = Math.min(1, (rel - lo) / 0.5, (lo + n - rel) / 0.5);
