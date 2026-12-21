@@ -16,7 +16,8 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Youssef Atia",
-    "tagline": "I build the systems small businesses actually run on: bookings, orders, stock and staff, from the database to the screen.",
+    "cofounder": "Co-founder of",
+    "tagline": "I design and build software for businesses, from the database to the screen their customers use.",
     "ctaProjects": "View my work",
     "ctaCv": "Download CV",
     "status": "Available for freelance & internships",
@@ -27,6 +28,7 @@
     "whatsapp": "WhatsApp",
     "badge": {
       "role": "Software Engineer",
+      "cofounder": "Co-founder · Unosyn",
       "location": "Location",
       "locationValue": "Cairo, Egypt",
       "focus": "Studying",

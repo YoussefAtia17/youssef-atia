@@ -22,6 +22,7 @@ export default async function Home() {
     name: "Youssef Atia",
     alternateName: "يوسف عطية",
     jobTitle: "Software Engineer",
+    worksFor: { "@type": "Organization", name: "Unosyn", description: "Co-founder" },
     description: hero.tagline,
     url: new URL(`/${locale}`, siteUrl).href,
     email: `mailto:${contact.email}`,

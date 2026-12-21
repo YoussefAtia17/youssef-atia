@@ -12,13 +12,13 @@ export const whatsappUrl = contact.whatsapp ? `https://wa.me/${contact.whatsapp}
 
 /** Big opening line of the About section. The middle part is highlighted. */
 export const lead: { en: [string, string, string]; ar: [string, string, string] } = {
-  en: ["I'm Youssef, a computer science student at ECU ", "who already ships software people use every day", ", mostly for shops and small businesses in Egypt."],
-  ar: ["أنا يوسف، طالب علوم حاسب في ECU ", "وبعمل سوفتوير ناس بتستخدمه كل يوم", "، أغلبه لمحلات وبيزنس صغير في مصر."],
+  en: ["I'm Youssef, a software engineer ", "building systems businesses rely on every day", ", while studying computer science at ECU."],
+  ar: ["أنا يوسف، Software Engineer ", "ببني أنظمة بيعتمد عليها أصحابها في شغلهم كل يوم", "، وبدرس علوم الحاسب في الجامعة المصرية الصينية."],
 };
 
 export const bio: Localized = {
-  en: "Most of what I've built is for people running a real business who needed a system to run it on: a PlayStation caf\u00e9 that wanted hours and orders tracked without paper, two phone shops whose cash, wallets and stock had to add up, a watch dealer who wanted an iOS app for customers and a back-office for staff. I usually take it from the start: I sit with the owner to learn how the work really goes, design the database, write the backend, then build the app or site on top. If there's a step someone does by hand that AI can take over, like reading the receipt in Splitter, that's where I put it.",
-  ar: "أغلب اللي عملته كان لناس عندها شغل حقيقي ومحتاجة سيستم يمشّيه: محل بلايستيشن عايز يحسب الساعات والطلبات من غير ورق، ومحلين موبايلات عايزين الكاش والمحافظ والمخزن يطلعوا مظبوطين على بعض، ومعرض ساعات عايز أبلكيشن iOS لزباينه وسيستم إدارة للموظفين. غالبًا بمسك الحاجة من أولها: بقعد مع صاحب الشغل أفهم الدنيا ماشية إزاي، أصمّم الداتابيز، أكتب الباك إند، وبعدين أعمل الأبلكيشن أو الموقع. ولو في خطوة حد بيعملها بإيده والـ AI يقدر يعملها، زي قراية الفاتورة في Splitter، بحطه هناك.",
+  en: "I've worked with shop owners and small companies on systems they use every day: a cashier app for a PlayStation caf\u00e9, a system that keeps two phone shops' cash, wallets and stock in sync, and an iOS app for a watch dealer with a back-office for the staff. I start by understanding how the work is actually done, then design the database, the backend and the interface. Where a step can be automated, like reading receipts with AI in Splitter, I add it.",
+  ar: "اشتغلت مع أصحاب محلات وشركات صغيرة على أنظمة بيستخدموها في شغلهم اليومي: كاشير لمحل بلايستيشن، وسيستم لمحلين موبايلات بيظبط الكاش والمحافظ والمخزن، وتطبيق iOS لمعرض ساعات مع لوحة إدارة للموظفين. ببدأ بفهم طريقة الشغل نفسها، وبعدها بصمّم قاعدة البيانات والباك إند والواجهة. ولما يكون فيه خطوة ممكن تتعمل أوتوماتيك، زي قراءة الفاتورة بالـ AI في Splitter، بضيفها.",
 };
 
 /** What I bring, in three lines. */

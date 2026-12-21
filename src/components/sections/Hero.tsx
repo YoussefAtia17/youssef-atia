@@ -43,6 +43,13 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary["hero"
           <h1 className="mt-3 text-5xl font-bold tracking-tight sm:text-7xl">
             <span className="cursor cursor-bar">{dict.name}</span>
           </h1>
+          <p className="cofounder mt-6">
+            <span className="cofounder-mark" aria-hidden />
+            <span className="text-muted">{dict.cofounder}</span>
+            <strong className="cofounder-name" dir="ltr">
+              Unosyn
+            </strong>
+          </p>
           <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{dict.tagline}</p>
 
           <div className="mt-10 flex flex-wrap gap-3">
@@ -171,6 +178,7 @@ function BadgeFront({ dict }: { dict: Dictionary["hero"] }) {
         />
         <p className="mt-3 text-xl font-bold tracking-tight">{dict.name}</p>
         <p className="font-mono text-xs text-accent">{b.role}</p>
+        <p className="mt-0.5 text-[11px] font-medium text-accent-2">{b.cofounder}</p>
 
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border pt-4">
           {fields.map(([k, v]) => (
