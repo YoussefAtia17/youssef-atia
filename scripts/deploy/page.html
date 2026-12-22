@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشر البورتفوليو</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f6f6f4, #101113); --card: light-dark(#fff, #191a1d); --line: light-dark(#dfdfda, #2c2e33); --text: light-dark(#17181a, #f0f0ee); --muted: light-dark(#5f6268, #9b9ea6); --ok: light-dark(#18794e, #4cc38a); --bad: light-dark(#c62a2f, #ff8589); --warn: light-dark(#8f5a00, #f1b64c); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 16px; }
+h1 { font-size: 24px; margin: 0; }
+a { color: inherit; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-width: 0; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 0; }
+dt { color: var(--muted); } dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.actions { display: flex; gap: 12px; margin-top: 20px; }
+button { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 20px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--text); }
+#deploy { background: var(--text); color: var(--bg); border-color: var(--text); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+ol li { display: flex; gap: 12px; color: var(--muted); }
+ol li b { width: 20px; text-align: center; font-weight: 600; }
+li.now { color: var(--text); font-weight: 600; } li.ok b { color: var(--ok); } li.bad, li.bad b { color: var(--bad); }
+#msg { margin: 16px 0 0; } #msg.ok { color: var(--ok); } #msg.bad { color: var(--bad); } #msg.warn { color: var(--warn); }
+ul { margin: 4px 0 0; padding-inline-start: 18px; color: var(--muted); font-size: 14px; }
+summary { cursor: pointer; }
+pre { direction: ltr; text-align: left; margin: 12px 0 0; max-height: 320px; overflow: auto; font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>نشر البورتفوليو على Unosyn</h1>
+  <section>
+    <dl>
+      <dt>الموقع</dt><dd><a id="site" target="_blank" rel="noopener" dir="ltr"></a></dd>
+      <dt>النسخة المنشورة</dt><dd id="live">بيتحقق…</dd>
+      <dt>النسخة اللي عندك</dt><dd id="local">بيتحقق…</dd>
+      <dt>الفرق</dt><dd id="diff">بيتحقق…</dd>
+    </dl>
+    <div class="actions">
+      <button id="deploy">انشر على Unosyn</button>
+      <button id="cancel" hidden>إلغاء</button>
+    </div>
+  </section>
+  <section id="run" hidden>
+    <ol id="steps"></ol>
+    <p id="msg" role="status"></p>
+  </section>
+  <section id="logbox" hidden><details><summary>اللوج</summary><pre id="log"></pre></details></section>
+</main>
+<script>
+const token = "__TOKEN__";
+const $ = (id) => document.getElementById(id);
+const call = (url, method = "GET") => fetch(url, { method, headers: { "x-token": token } });
+const names = { check: "الاتصال بالسيرفر", build: "Build وتجهيز الملف", upload: "رفع الملف", start: "تشغيل النسخة الجديدة", verify: "التأكد من الموقع من برّه" };
+const when = (iso) => new Date(iso).toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+let last = "";
+
+function list(el, title, items) {
+  const p = document.createElement("div"); p.textContent = title;
+  const ul = document.createElement("ul");
+  for (const i of items.slice(0, 8)) { const li = document.createElement("li"); li.textContent = i; li.dir = "auto"; ul.append(li); }
+  el.append(p, ul);
+}
+async function info() {
+  try {
+    const r = await call("/info"); if (!r.ok) throw 0;
+    const d = await r.json();
+    $("site").href = d.site; $("site").textContent = d.site.replace("https://", "");
+    $("live").textContent = d.live ? `${d.live.commit}${d.live.dirty ? " + تعديلات" : ""} · ${when(d.live.builtAt)}` : "مش معروفة (هتظهر بعد أول نشر من هنا)";
+    $("local").textContent = `${d.head} · ${d.subject}`;
+    const el = $("diff"); el.replaceChildren();
+    if (d.pending?.length) list(el, `${d.pending.length} commit لسه ماتنشرش:`, d.pending);
+    if (d.dirty.length) list(el, "تعديلات من غير commit (هتتنشر برضه):", d.dirty);
+    if (!el.children.length) el.textContent = d.pending ? "مفيش، المنشور هو آخر نسخة" : "مش معروف لحد أول نشر من هنا";
+  } catch { for (const i of ["live", "local", "diff"]) $(i).textContent = "مقدرتش أجيب المعلومة، اعمل refresh"; }
+}
+function draw(j) {
+  const running = j.state === "running", at = j.steps.indexOf(j.step);
+  $("deploy").disabled = running;
+  $("deploy").textContent = running ? "بينشر…" : "انشر على Unosyn";
+  $("cancel").hidden = !running || (j.step === "start" && !j.waiting) || j.step === "verify";
+  $("run").hidden = $("logbox").hidden = j.state === "idle";
+  if (j.state === "idle") return;
+  $("steps").replaceChildren(...j.steps.map((s, i) => {
+    const li = document.createElement("li"), b = document.createElement("b");
+    const ok = j.state === "done" || i < at, bad = i === at && !ok && !running;
+    li.className = ok ? "ok" : bad ? "bad" : i === at ? "now" : "";
+    b.textContent = ok ? "✓" : bad ? "✕" : i === at ? "●" : "○";
+    li.append(b, names[s] + (s === "upload" && i === at ? ` ${j.progress}%` : ""));
+    return li;
+  }));
+  const secs = Math.round(((j.endedAt || j.now) - j.startedAt) / 1000);
+  const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+  const [cls, text] = j.waiting ? ["warn", "اكتب باسورد الـ sudo في نافذة الـ Terminal اللي اتفتحت."]
+    : running ? ["", `شغال بقاله ${time}`]
+    : j.state === "done" ? ["ok", `اتنشر، والنسخة الجديدة ظاهرة على الموقع (${time}).`]
+    : j.state === "cancelled" ? ["warn", "اتلغى. الموقع الحالي زي ما هو."] : ["bad", j.error];
+  $("msg").className = cls; if ($("msg").textContent !== text) $("msg").textContent = text;
+  const pre = $("log"), end = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 20;
+  pre.textContent = j.log.join("\n"); if (end) pre.scrollTop = pre.scrollHeight;
+  if (j.state === "failed") $("logbox").firstElementChild.open = true;
+}
+async function tick() {
+  try {
+    const r = await call("/job");
+    if (r.status === 403) return location.reload(); // the dashboard was restarted
+    const j = await r.json(); draw(j);
+    if (last === "running" && j.state !== "running") info();
+    last = j.state;
+  } catch { $("deploy").disabled = true; $("deploy").textContent = "الداشبورد مقفول"; }
+  setTimeout(tick, 1000);
+}
+$("deploy").onclick = async () => { $("deploy").disabled = true; await call("/deploy", "POST"); };
+$("cancel").onclick = () => call("/cancel", "POST");
+info(); tick();
+</script>
+</body>
+</html>
