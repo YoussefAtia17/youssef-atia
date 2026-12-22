@@ -20,7 +20,7 @@
     "tagline": "I design and build software for businesses, from the database to the screen their customers use.",
     "ctaProjects": "View my work",
     "ctaCv": "Download CV",
-    "status": "Available for freelance & internships",
+    "status": "Taking on new client projects",
     "stats": {
       "projects": "projects shipped",
       "clients": "client products",
@@ -37,7 +37,7 @@
       "stack": "Builds",
       "stackValue": "Business systems",
       "status": "Status",
-      "statusValue": "● Open to work",
+      "statusValue": "● Taking new projects",
       "hint": "drag me · click to flip",
       "flip": "Flip the card"
     },
@@ -123,7 +123,7 @@
   },
   "contact": {
     "title": "Let's work together",
-    "text": "Open to internships, freelance projects and collaborations. Send me a message here and I'll reply by email.",
+    "text": "Have a system or app in mind for your business? Tell me what you need here and I'll reply by email.",
     "github": "GitHub",
     "form": {
       "name": "Name",

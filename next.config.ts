@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
       { source: "/_icons/:path*", headers: year }, // tech logo sprite (scripts/build-icons.mjs), hashed name
     ];
   },
+  // The site now lives on our own server. A build on Vercel only sends visitors there,
+  // so old links (CV, LinkedIn, search results) keep working.
+  async redirects() {
+    if (process.env.VERCEL !== "1") return [];
+    return [{ source: "/:path*", destination: "https://youssef-atia.unosyn.com/:path*", permanent: true }];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

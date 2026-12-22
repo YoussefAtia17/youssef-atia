@@ -68,8 +68,8 @@ export type TimelineItem = {
 
 export const experience: TimelineItem[] = [
   {
-    title: { en: "Freelance Software Engineer", ar: "Software Engineer فريلانس" },
-    place: { en: "Self-employed · Cairo", ar: "شغل حر · القاهرة" },
+    title: { en: "Independent Software Engineer", ar: "Software Engineer مستقل" },
+    place: { en: "Client projects · Cairo", ar: "مشاريع لعملاء · القاهرة" },
     date: { en: "Sep 2026 – Present", ar: "سبتمبر 2026 – لحد دلوقتي" },
     text: {
       en: "Five systems for four paying clients in Egypt and Saudi Arabia, each one designed, built and shipped end-to-end on my own.",
