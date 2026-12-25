@@ -361,53 +361,6 @@ body {
   .arch-pulse { display: none; }
 }
 
-/* ---------- Co-founder line (hero) ----------
-   Stands out through a soft two-tone border and the name in gradient type; the only motion is a
-   slow light passing along the border every few seconds. */
-.cofounder {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  padding: .55rem 1.05rem .55rem .85rem;
-  border-radius: .85rem;
-  border: 1px solid transparent;
-  font-size: 1.05rem;
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(110deg,
-      color-mix(in srgb, var(--accent) 45%, var(--border)) 0%,
-      var(--border) 35%,
-      color-mix(in srgb, var(--accent) 85%, white) 50%,
-      var(--border) 65%,
-      color-mix(in srgb, var(--accent-2) 45%, var(--border)) 100%) border-box;
-  background-size: 100% 100%, 300% 100%;
-  background-position: 0 0, 100% 0;
-  box-shadow: 0 10px 40px -18px color-mix(in srgb, var(--accent) 55%, transparent);
-  animation: cofounder-sheen 7s ease-in-out infinite;
-}
-@keyframes cofounder-sheen {
-  0%, 55% { background-position: 0 0, 100% 0; }
-  100% { background-position: 0 0, 0% 0; }
-}
-.cofounder-mark {
-  width: .55rem;
-  height: .55rem;
-  rotate: 45deg;
-  border-radius: 2px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
-}
-.cofounder-name {
-  font-weight: 700;
-  letter-spacing: .01em;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-@media (min-width: 640px) { .cofounder { font-size: 1.15rem; } }
-@media (prefers-reduced-motion: reduce) { .cofounder { animation: none; } }
-
 /* ---------- "if you work with us" scroll scene ----------
    IfScene.tsx sets --a (giant if flies into the sentence), --b (the rest types in), --l0..2 (the
    three points), --d (the other option), --s (its strike), --cta. All 0 → 1. */

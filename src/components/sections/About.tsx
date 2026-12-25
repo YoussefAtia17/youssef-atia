@@ -4,6 +4,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { bio, lead, pillars, skillGroups } from "@/content/profile";
 import { pick } from "@/content/types";
 import { Section, Tag, Window } from "../Section";
+import { UnosynLogo } from "../UnosynLogo";
 
 const pillarIcons: Record<(typeof pillars)[number]["key"], React.ReactNode> = {
   backend: (
@@ -67,7 +68,23 @@ export function About({ locale, dict }: { locale: Locale; dict: Dictionary["abou
           </p>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{pick(bio, locale)}</p>
 
-          <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+          <a
+            href="https://unosyn.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="group mt-10 grid items-center gap-6 rounded-2xl border border-border bg-surface p-6 transition hover:border-[#00c27a]/60 sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-7"
+          >
+            <UnosynLogo id="about-unosyn" className="h-12" />
+            <span className="block sm:border-s sm:border-border sm:ps-8">
+              <span className="block text-xl font-bold">{dict.unosyn.role}</span>
+              <span className="mt-1.5 block leading-relaxed text-muted">{dict.unosyn.text}</span>
+              <span className="mt-3 inline-block font-mono text-sm text-foreground underline decoration-[#00c27a] decoration-2 underline-offset-4" dir="ltr">
+                unosyn.com ↗
+              </span>
+            </span>
+          </a>
+
+          <ul className="mt-4 grid gap-4 sm:grid-cols-3">
             {pillars.map((p, i) => (
               <li
                 key={p.key}

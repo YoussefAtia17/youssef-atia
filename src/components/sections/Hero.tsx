@@ -4,6 +4,7 @@ import { contact, whatsappUrl } from "@/content/profile";
 import { WhatsAppIcon } from "../icons";
 import { earlierProjects, featuredProjects } from "@/content/projects";
 import { HeroName } from "../HeroName";
+import { UnosynLogo } from "../UnosynLogo";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary["hero"] }) {
   const clients = featuredProjects.filter((p) => p.badge?.en.startsWith("Client")).length;
@@ -29,7 +30,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary["hero"
           </span>
         </div>
 
-        <p className="rise mt-8 font-mono text-sm text-muted sm:mt-10">
+        <p className="rise mt-6 font-mono text-sm text-muted">
           <span dir="ltr">{"//"}</span>{" "}
           {dict.greeting}
         </p>
@@ -37,14 +38,20 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary["hero"
           <HeroName name={dict.name} latin={locale === "en"} />
         </div>
 
-        <div className="rise mt-8 grid items-end gap-8 border-t border-border pt-6 sm:mt-10 lg:grid-cols-[1fr_auto]">
+        <div className="rise mt-6 grid items-end gap-8 border-t border-border pt-6 lg:grid-cols-[1fr_auto]">
           <div>
-            <p className="font-mono text-sm text-muted">
-              {dict.cofounder}{" "}
-              <a href="https://unosyn.com/" target="_blank" rel="noreferrer" className="font-semibold text-foreground underline decoration-foreground/30 underline-offset-4 transition hover:decoration-foreground" dir="ltr">
-                Unosyn
-              </a>
-            </p>
+            <a
+              href="https://unosyn.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex flex-wrap items-center gap-x-4 gap-y-3 text-2xl font-bold tracking-tight sm:text-3xl"
+            >
+              {dict.cofounder}
+              <span className="inline-flex items-center gap-3">
+                <UnosynLogo id="hero-unosyn" className="h-10 sm:h-12" />
+                <span className="font-mono text-lg font-normal text-muted transition group-hover:-translate-y-0.5 group-hover:text-foreground rtl:-scale-x-100" aria-hidden>↗</span>
+              </span>
+            </a>
             <p className="mt-3 max-w-2xl text-lg text-foreground/85 sm:text-xl">{dict.tagline}</p>
 
             <div className="mt-6 flex flex-wrap gap-3">

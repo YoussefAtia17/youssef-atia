@@ -44,6 +44,10 @@
     "techLabel": "Tools I build with"
   },
   "about": {
+    "unosyn": {
+      "role": "Co-founder",
+      "text": "With two partners, I run Unosyn: we build and host websites, online stores, POS systems and custom software for small businesses."
+    },
     "title": "About me",
     "skills": "Skills",
     "photoAlt": "Youssef Atia in a dark suit"

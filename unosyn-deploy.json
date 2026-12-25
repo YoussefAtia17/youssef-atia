@@ -1,0 +1,11 @@
+{
+  "name": "Youssef's portfolio",
+  "url": "https://youssef-atia.unosyn.com",
+  "ctid": 101,
+  "hostname": "client-youssef",
+  "type": "node",
+  "service": "portfolio",
+  "build": "bash scripts/pack-server.sh portfolio-standalone.tgz",
+  "output": ".next/standalone",
+  "pages": ["/en", "/ar", "/sitemap.xml"]
+}
